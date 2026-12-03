@@ -59,7 +59,7 @@ Alias[PD2OKUNIETH1]: ((7cm OR 7fb OR 7st OR 9b8) UNI ETH !ID)
 //OK PD2 UNIQUES - Armors
 Alias[PD2OKUNI1]: ((drf OR utp OR ned OR ung OR urg OR drc OR paf OR dr6 OR neg OR uhc OR aqv3 OR cqv3 OR uhl OR pab) UNI !ID)
 //OK PD2 UNIQUES - Weapons
-Alias[PD2OKUNI2]: ((ame OR 7tw OR amc OR 7xf OR 6hb OR 6bs OR obd OR obe OR 7yw OR 7vo) UNI !ID)
+Alias[PD2OKUNI2]: ((ame OR uuc OR urs OR 7tw OR amc OR 7xf OR 6hb OR 6bs OR obd OR obe OR 7yw OR 7vo) UNI !ID)
 //Lower Value PD2 UNIQUES when ETH
 Alias[PD2LOWUNIETH1]: ((am5) UNI ETH !ID)
 //Lower Value PD2 UNIQUES
@@ -418,7 +418,7 @@ ItemDisplay[(PD2GGUNIETH1 OR PD2GGUNI1 OR LODGGUNIETH1 OR LODGGUNI1) !TOWN !(GRA
 //OK Armors
 ItemDisplay[(PD2OKUNI1 OR LODOKUNIETH1 OR LODOKUNI1 OR LODOKUNI2 OR LODOKUNI3 OR LODOKUNI4 OR LODOKUNI5 OR LODOKUNI6) !TOWN !(GRAILUNI OR GRAILSET)]: %SOUNDID-2585%%NAME%{%NAME%}%CONTINUE% //object_gibbet_impact - for equipment: armors
 //OK Weapons
-ItemDisplay[(PD2OKUNIETH1 OR LODOKUNIETH2 OR PD2OKUNI2 OR LODOKUNI7) !TOWN !(GRAILUNI OR GRAILSET)]: %SOUNDID-2594%%NAME%{%NAME%}%CONTINUE% //object_malus - for equipment: weapons
+ItemDisplay[(PD2OKUNIETH1 OR LODOKUNIETH2 OR PD2OKUNI2 OR LODOKUNI7) !TOWN !(GRAILUNI OR GRAILSET)]: %SOUNDID-2594%%NAME%{%NAME%}%CONTINUE% //object_malus - for equipment: weapons (plus Warriv's Warder and Spectral Plate)
 //OK Set items
 ItemDisplay[(OKSETETH1 OR OKSET1) !(GRAILUNI OR GRAILSET)]: %SOUNDID-1118%%NAME%{%NAME%}%CONTINUE% //greatermummy_unholybolt_cast - for good set items
 //Super Rare Items
