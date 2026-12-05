@@ -3260,8 +3260,10 @@ ItemDisplay[WEAPON RARE !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR 
 //BASES (white/grey, non-magic): Recommended = good bases only (no plain ones); Strict = sellable bases; Max = ethereal Sacred Armor only
 //Max-Strictness: ethereal Sacred Armor with enhanced defense, 0 or 4 sockets
 ItemDisplay[uar ETH NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=4) FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Strict: ethereal Archon Plate and Shadow Plate with enhanced defense, 0 or 4 sockets
-ItemDisplay[(utp OR uul) ETH NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Strict: ethereal elite body armor with enhanced defense, 0 or 4 sockets
+ItemDisplay[CHEST ELT ETH NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Strict: any body armor with 20%+ enhanced defense and 3 or 4 sockets
+ItemDisplay[CHEST NMAG !INF !RW ED>19 SOCK~3-4 FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: Demonhead and Bone Visage with 15%+ enhanced defense, 0 or 3 sockets
 ItemDisplay[(usk OR uh9) NMAG !INF !RW ED>14 (SOCK=0 OR SOCK=3) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: paladin shields with 28+ all resist and enhanced defense, 0 or 4 sockets
