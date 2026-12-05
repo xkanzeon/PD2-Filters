@@ -93,12 +93,12 @@ Alias[LODOKUNI7]: ((7ts OR 7s8 OR 9bw OR 7wc OR 7bw OR 7ws OR 7fl OR 7cr OR 7gm 
 //OK/Lower Value UNIQUES only when ETH
 Alias[LODLOWUNIETH1]: ((mau OR 9st OR uvb OR 9m9) UNI ETH !ID)
 //OK/Lower Value UNIQUES
-Alias[LODLOWUNI1]: ((7pa OR 7bt OR ltp OR xcl OR 9tw OR xtp OR xth OR 7kr OR xpl OR xld OR 7b7 OR 8hx OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ha OR 7ls OR 7bl OR 6hx OR uml OR upk OR 7gl OR 9gm OR 7br OR ush OR 8ls OR bad OR 6sw OR 8cb OR 8ws OR tgl OR umb OR 7mp OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR amd OR 8rx OR xtg OR xhg OR xsh OR 7dg) UNI !ID)
+Alias[LODLOWUNI1]: ((7pa OR 7bt OR ltp OR xcl OR 9tw OR xtp OR xth OR 7kr OR xpl OR xld OR 7b7 OR 8hx OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ha OR 7ls OR 7bl OR 6hx OR uml OR upk OR 7gl OR 9gm OR 7br OR ush OR 8ls OR bad OR 6sw OR 8cb OR 8s8 OR 8ws OR tgl OR umb OR 7mp OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR amd OR 8rx OR xtg OR xhg OR xsh OR 7dg) UNI !ID)
 //Uniques worth notifying
 //Armors
 Alias[LODNOTIFYUNI1]: ((brs OR fld OR xkp OR xul OR xlm OR drb OR 9sp OR mbt OR rng OR xng OR xui OR spl OR xmg OR xsk OR xml OR xlb OR xap OR xrs OR gth OR (BELT !(vbl OR hbl)) OR skp OR xhl OR xrn OR vbt OR uvb OR lgl OR vgl OR mgl OR hgl OR xlg OR xvg OR xts OR xrg OR xar) UNI !ID)
 //Weapons
-Alias[LODNOTIFYUNI2]: (((8lb OR 92h OR 8s8 OR 9wc OR 92h OR 6rx OR 9gw OR 7m7 OR 9cl OR mau OR 7sr OR 9ba OR 72a OR 7o7 OR 9yw OR 9fc OR 9kr OR 6l7 OR dgr OR 9ma OR 9wh OR 9ws OR 6cs OR 7gs OR 9sb OR 9bs OR 9tr OR 9la OR 9s8 OR 9m9) OR (ELT (THROWING OR JAV)) OR 7sp) UNI !ID)
+Alias[LODNOTIFYUNI2]: (((8lb OR 92h OR 9wc OR 92h OR 6rx OR 9gw OR 7m7 OR 9cl OR mau OR 7sr OR 9ba OR 72a OR 7o7 OR 9yw OR 9fc OR 9kr OR 6l7 OR dgr OR 9ma OR 9wh OR 9ws OR 6cs OR 7gs OR 9sb OR 9bs OR 9tr OR 9la OR 9s8 OR 9m9) OR (ELT (THROWING OR JAV)) OR 7sp) UNI !ID)
 
 //SET PARTS
 //OK SET parts when ETH
@@ -3251,9 +3251,9 @@ ItemDisplay[STAFF SORCERESS RARE !ID FILTLVL>5 CLVL>69]: %NAME%
 //Strict (6) and up: regular rare shields, only the elite 4-socket bases (Monarch, Aegis, Ward). Class shields are handled above
 ItemDisplay[SHIELD !(DIN OR NEC) !(uit OR uow OR uts) RARE !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
 
-//Strict (6) and up: other rare weapons, only the chosen bases. Ethereal ones get a pin. Max: ethereal only (physical weapons only; orbs and staves are exempt; bows and crossbows can't be ethereal, so they still show on Max)
-ItemDisplay[(VKWEP1H OR VKWEPBOW OR VKWEP2H OR VKWEPJAV) RARE !ID ETH FILTLVL>5 CLVL>69]: %DOT-A8%%NAME%
-ItemDisplay[(VKWEP1H OR VKWEPBOW OR VKWEP2H OR VKWEPJAV) RARE !ID FILTLVL~6-7 CLVL>69]: %NAME%
+//Strict (6) and up: other rare weapons, only the chosen bases (Crystal Sword line excluded). Ethereal ones get a pin. Max: ethereal only (physical weapons only; orbs and staves are exempt; bows and crossbows can't be ethereal, so they still show on Max)
+ItemDisplay[(VKWEP1H OR VKWEPBOW OR VKWEP2H OR VKWEPJAV) !(crs OR 9cr OR 7cr) RARE !ID ETH FILTLVL>5 CLVL>69]: %DOT-A8%%NAME%
+ItemDisplay[(VKWEP1H OR VKWEPBOW OR VKWEP2H OR VKWEPJAV) !(crs OR 9cr OR 7cr) RARE !ID FILTLVL~6-7 CLVL>69]: %NAME%
 ItemDisplay[VKWEPBOW RARE !ID FILTLVL>7 CLVL>69]: %NAME%
 ItemDisplay[WEAPON RARE !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
 
