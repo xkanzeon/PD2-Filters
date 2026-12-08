@@ -1,7 +1,7 @@
 //	Varyk's Kryszard and Roofoo S14 Fusion: ver 14.0.2 (based on Kryszard's PD2 Loot Filter ver 13.3.2)
 //	S14 merge: Holy Grail tags/alerts from Roofoo's S14 filter (twitch.tv/roofooevazan, made with PD2 Filter Forge),
 //	new S14 maps, towns, uniques and runewords added. All other design and settings are Kryszard's.
-//	Maintained by Varyk. Strict levels: 6 = no potions (rejuvs still show), 7 = also hides flawless gems/skulls. Strict+ = curated rare weapons and class items (see VARYK STRICTNESS RULES).
+//	Maintained by Varyk. 6 = Strict (no potions, rejuvs still show; no flawless gems/skulls), 7 = Stricter (see README). Strict+ = curated rare weapons and class items (see VARYK STRICTNESS RULES).
 //
 //
 //	twitch.tv/kryszard
@@ -15,11 +15,11 @@ ItemDisplayFilterName[]: More Notify - w/o Potions
 ItemDisplayFilterName[]: Recommended
 ItemDisplayFilterName[]: Recommended - w/o Potions
 ItemDisplayFilterName[]: Strict Filter
-ItemDisplayFilterName[]: Strict Filter - w/o Large Charms
+ItemDisplayFilterName[]: Stricter Filter
 ItemDisplayFilterName[]: Max-Strictness Filter
 
 //Show info about current Filter Level in description of Horadric Cube
-ItemDisplay[box]:%NAME%{%NAME%%NL%%GRAY%item.filter ver 14.0.2 S14 grail merge %BLACK%| %GRAY% updated: 2026-11-18}%CONTINUE%
+ItemDisplay[box]:%NAME%{%NAME%%NL%%GRAY%item.filter ver 14.0.2 S14 grail merge %BLACK%| %GRAY% updated: 2026-12-08}%CONTINUE%
 ItemDisplay[box FILTLVL=0]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%0 - %TAN%Show All Items%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 ItemDisplay[box FILTLVL=1]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%1 - %TAN%Hide Just Trash Items%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 ItemDisplay[box FILTLVL=2]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%2 - %TAN%More Notify%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
@@ -27,7 +27,7 @@ ItemDisplay[box FILTLVL=3]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Setting
 ItemDisplay[box FILTLVL=4]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%4 - %TAN%Recommended%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 ItemDisplay[box FILTLVL=5]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%5 - %TAN%Recommended %WHITE%- %RED%w/o Potions%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 ItemDisplay[box FILTLVL=6]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%6 - %ORANGE%Strict Filter %WHITE%- %RED%w/o Potions and Flawless Gems/Skulls %WHITE%(Rejuvs still show)%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
-ItemDisplay[box FILTLVL=7]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%7 - %ORANGE%Strict Filter %WHITE%- %RED%w/o Large Charms%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
+ItemDisplay[box FILTLVL=7]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%7 - %ORANGE%Stricter Filter %WHITE%- %RED%Strict, minus magic Large Charms, merc and crafting bases and own-class pelts/paladin shields (see README)%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 ItemDisplay[box FILTLVL=8]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%8 - %RED%Max-Strictness Filter%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 
 //DEFINE ALIASES
@@ -399,8 +399,12 @@ Alias[VKWEP1H]: (crs OR 9cr OR 7cr OR wax OR 9wa OR 7wa OR fla OR 9fl OR 7fl OR 
 Alias[VKWEPBOW]: (lbw OR 8lb OR 6lb OR lbb OR 8l8 OR 6l7 OR sbb OR 8s8 OR 6s7 OR lwb OR 8lw OR 6lw OR hxb OR 8hx OR 6hx OR rxb OR 8rx OR 6rx)
 //Two-handers: Giant Sword, Bastard Sword, Flamberge, Great Sword, both Maul lines, Pike line, Battle/Great/Giant Axe lines
 Alias[VKWEP2H]: (gis OR 9gs OR 7gs OR bsw OR 9b9 OR 7b7 OR flb OR 9fb OR 7fb OR gsd OR 9gd OR 7gd OR mau OR 9m9 OR 7m7 OR gma OR 9gm OR 7gm OR pik OR 9p9 OR 7p7 OR btx OR 9bt OR 7bt OR gax OR 9ga OR 7ga OR gix OR 9gi OR 7gi)
-//Javelins: Throwing Spear and Glaive lines
-Alias[VKWEPJAV]: (tsp OR 9ts OR 7ts OR glv OR 9gl OR 7gl)
+//Javelins: Throwing Spear, Glaive and Short Spear lines
+Alias[VKWEPJAV]: (tsp OR 9ts OR 7ts OR glv OR 9gl OR 7gl OR ssp OR 9s9 OR 7s7)
+//Ethereal-only rare lines: Javelin line and Balanced Axe line (Hurlbat, Winged Axe = Lacerator base)
+Alias[VKWEPETHONLY]: (jav OR 9ja OR 7ja OR bal OR 9b8 OR 7b8)
+//Ethereal magic crafting bases (elite): Ogre Maul, Thunder Maul, Legendary Mallet, Devil Star, War Pike, Winged Axe, Ghost Glaive, Balrog Spear, Hyperion Javelin, Winged Harpoon
+Alias[VKCRAFTETH]: (7m7 OR 7gm OR 7wh OR 7mt OR 7p7 OR 7b8 OR 7gl OR 7s7 OR 7ja OR 7ts)
 
 //SOUNDS EFFECTS
 //Special Items Exclusives
@@ -3223,6 +3227,8 @@ ItemDisplay[(jew OR rin OR amu OR CIRC) RARE !ID]: %DOT-A8%%TAN%*%WHITE%*   %NAM
 //Recommended (4) and up: other classes' magic class items are hidden (also overrides Kryszard's magic craftable keeps for class items)
 ItemDisplay[MAG !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>3 ((DRU !DRUID) OR (BAR !BARBARIAN) OR (NEC !NECROMANCER) OR (DIN !PALADIN) OR (SOR !SORCERESS) OR (SIN !ASSASSIN) OR (VKAMA !AMAZON)) CLVL>69]: {%NAME%}
 
+//Strict (6) only: ethereal elite magic crafting bases (big mauls, War Hammer, Morning Star, Pike, Winged Axe, Glaive, Short Spear, Javelin and Harpoon lines)
+ItemDisplay[VKCRAFTETH MAG ETH !ID VKCLASSILVL FILTLVL=6 CLVL>69]: %DOT-A8%%NAME%
 //Strict (6) and up: no magic weapons, armor or quivers (this also turns off Kryszard's magic craftable keeps). Magic circlets, rings, amulets, jewels and charms follow Kryszard's rules
 ItemDisplay[MAG !ID (ARMOR OR WEAPON OR QUIVER) !CIRC !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
 //Strict (6) and up: no magic rings, amulets or circlets
@@ -3237,17 +3243,19 @@ ItemDisplay[VKWARFIST RARE !ID ETH VKCLASSILVL FILTLVL>5 CLVL>69]: %DOT-A8%%NAME
 ItemDisplay[VKWARFIST RARE !ID ASSASSIN VKCLASSILVL FILTLVL~6-7 CLVL>69]: %DOT-A8%%TIER-7%%NAME%
 ItemDisplay[VKWARFIST RARE !ID VKCLASSILVL FILTLVL~6-7 CLVL>69]: %NAME%
 ItemDisplay[SIN RARE !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
-//Barb helms: own class pinned; other classes see them without a pin on Strict, hidden on Max. Druid pelts are hidden for everyone (uniques win that slot)
+//Strict (6) only: own-class rare druid pelts and paladin shields, pinned (rares can beat the uniques). Hidden on 7 and 8
+ItemDisplay[((DRU DRUID) OR (DIN PALADIN)) RARE !ID VKCLASSILVL FILTLVL=6 CLVL>69]: %DOT-A8%%TIER-7%%NAME%
+//Barb helms: own class pinned; other classes see them without a pin on Strict, hidden on Max. Druid pelts: own class on 6 only (above)
 ItemDisplay[BAR BARBARIAN RARE !ID VKCLASSILVL FILTLVL>5 CLVL>69]: %DOT-A8%%TIER-7%%NAME%
 ItemDisplay[BAR RARE !ID VKCLASSILVL FILTLVL~6-7 CLVL>69]: %NAME%
 ItemDisplay[(DRU OR BAR) RARE !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
-//Necro heads: own class only. Paladin shields are hidden for everyone (uniques win that slot)
+//Necro heads: own class only. Paladin shields: own class on 6 only (above)
 ItemDisplay[NEC NECROMANCER RARE !ID VKCLASSILVL FILTLVL>5 CLVL>69]: %DOT-A8%%TIER-7%%NAME%
 ItemDisplay[(NEC OR DIN) RARE !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
 //Orbs: own class only. Caster weapons, so no ethereal-only rule on Max
 ItemDisplay[SOR SORCERESS RARE !ID VKCLASSILVL FILTLVL>5 CLVL>69]: %DOT-A8%%TIER-7%%NAME%
-//Amazon weapons (no Stag/Ashwood/Matriarchal bows): own class only, ethereal only on Max. Amazon bows (Reflex, Ceremonial, Grand Matron) can't be ethereal, so they also show on Max
-ItemDisplay[VKAMA !VKAMASTAG AMAZON RARE !ID VKCLASSILVL FILTLVL>5 (FILTLVL~6-7 OR ETH OR am2 OR am7 OR amc) CLVL>69]: %DOT-A8%%TIER-7%%NAME%
+//Amazon weapons: own class only, ethereal only on Max. Amazon bows (Stag/Ashwood/Matriarchal, Reflex, Ceremonial, Grand Matron) can't be ethereal, so they also show on Max
+ItemDisplay[VKAMA AMAZON RARE !ID VKCLASSILVL FILTLVL>5 (FILTLVL~6-7 OR ETH OR am2 OR am7 OR amc OR VKAMASTAG) CLVL>69]: %DOT-A8%%TIER-7%%NAME%
 //Rare Reflex, Ceremonial and Grand Matron bows: shown for every class at every filter level and character level (Amazons at item level 70+ still get the pin above)
 ItemDisplay[(am2 OR am7 OR amc) RARE !ID]: %NAME%
 ItemDisplay[(SOR OR VKAMA) RARE !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
@@ -3257,24 +3265,44 @@ ItemDisplay[STAFF SORCERESS RARE !ID FILTLVL>5 CLVL>69]: %NAME%
 //Strict (6) and up: regular rare shields, only the elite 4-socket bases (Monarch, Aegis, Ward). Class shields are handled above
 ItemDisplay[SHIELD !(DIN OR NEC) !(uit OR uow OR uts) RARE !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
 
-//Strict (6) and up: other rare weapons, only the chosen bases (Crystal Sword line excluded). Ethereal ones get a pin. Max: ethereal only (physical weapons only; orbs and staves are exempt; bows and crossbows can't be ethereal, so they still show on Max)
-ItemDisplay[(VKWEP1H OR VKWEPBOW OR VKWEP2H OR VKWEPJAV) !(crs OR 9cr OR 7cr) RARE !ID ETH FILTLVL>5 CLVL>69]: %DOT-A8%%NAME%
-ItemDisplay[(VKWEP1H OR VKWEPBOW OR VKWEP2H OR VKWEPJAV) !(crs OR 9cr OR 7cr) RARE !ID FILTLVL~6-7 CLVL>69]: %NAME%
-ItemDisplay[VKWEPBOW RARE !ID FILTLVL>7 CLVL>69]: %NAME%
+//Strict (6) and up: other rare weapons, only the chosen bases (Crystal Sword line: paladins only). Ethereal ones get a pin. Javelin and Balanced Axe lines: ethereal only. Max: ethereal only (orbs and staves exempt)
+ItemDisplay[(VKWEP1H OR VKWEPBOW OR VKWEP2H OR VKWEPJAV OR VKWEPETHONLY) !((crs OR 9cr OR 7cr) !PALADIN) RARE !ID ETH FILTLVL>5 CLVL>69]: %DOT-A8%%NAME%
+ItemDisplay[(VKWEP1H OR VKWEPBOW OR VKWEP2H OR VKWEPJAV) !((crs OR 9cr OR 7cr) !PALADIN) RARE !ID FILTLVL~6-7 CLVL>69]: %NAME%
+//Max: bows and crossbows can't be ethereal, so only Diamond Bow and Colossus Crossbow show, for Amazons only (Amazon bows are handled above)
+ItemDisplay[(6s7 OR 6hx) AMAZON RARE !ID FILTLVL>7 CLVL>69]: %NAME%
 ItemDisplay[WEAPON RARE !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
 
-//BASES (white/grey, non-magic): Recommended = good bases only (no plain ones); Strict = sellable bases; Max = ethereal Sacred Armor only
+//BASES (white/grey, non-magic): Recommended = good bases only (no plain ones); Strict = sellable and runeword bases; Max = ethereal Sacred Armor, ethereal paladin shields and ethereal merc runeword bases
 //Max-Strictness: ethereal Sacred Armor with enhanced defense, 0 or 4 sockets
 ItemDisplay[uar ETH NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=4) FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: ethereal elite body armor with enhanced defense, 0 or 4 sockets
 ItemDisplay[CHEST ELT ETH NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Strict: any body armor with 20%+ enhanced defense and 3 or 4 sockets
-ItemDisplay[CHEST NMAG !INF !RW ED>19 SOCK~3-4 FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Strict: Demonhead and Bone Visage with 15%+ enhanced defense, 0 or 3 sockets
-ItemDisplay[(usk OR uh9) NMAG !INF !RW ED>14 (SOCK=0 OR SOCK=3) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Strict: any body armor with 18%+ enhanced defense and 3 or 4 sockets
+ItemDisplay[CHEST NMAG !INF !RW ED>17 SOCK~3-4 FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Strict: non-elite body armor with 18%+ enhanced defense and 0 sockets
+ItemDisplay[CHEST !ELT NMAG !INF !RW ED>17 SOCK=0 FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Strict: Mage Plate with enhanced defense, 0 or 3 sockets
+ItemDisplay[xtp NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=3) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Strict: Demonhead, Bone Visage and Corona with 15%+ enhanced defense, 0 or 3 sockets
+ItemDisplay[(usk OR uh9 OR urn) NMAG !INF !RW ED>14 (SOCK=0 OR SOCK=3) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: paladin shields with 28+ all resist and enhanced defense, 0 or 4 sockets
 ItemDisplay[DIN NMAG !INF !RW RES>27 ED>0 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[NMAG (ARMOR OR WEAPON) !leg !RW !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
+//Strict: ethereal elite paladin shields (Exile, Shattered Wall) with 15+ all resist and enhanced defense, 0 or 4 sockets. Max: 25+ all resist
+ItemDisplay[DIN ELT ETH NMAG !INF !RW RES>14 ED>0 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[DIN ELT ETH NMAG !INF !RW RES>24 ED>0 (SOCK=0 OR SOCK=4) FILTLVL>7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Strict (6) only: ethereal merc weapon bases with 15%+ enhanced damage (Kryszard's merc list)
+ItemDisplay[(7wc OR 7pa OR 7s8 OR 7vo OR 7h7 OR 7tr OR 7br OR 7st OR 7o7 OR 7sr OR 7p7) ETH NMAG !INF !RW ED>14 !SOCK~1-3 FILTLVL=6 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Merc runeword bases, 18%+ enhanced damage. Strict: any. Max: ethereal only (bows and crossbows can't be ethereal, so they still show)
+//Rapture/Asylum (6 sockets): elite two-handers that can roll 6 sockets, except axes (Ogre/Thunder Maul, polearms, staves, bows, crossbows)
+ItemDisplay[WEAPON ELT MAXSOCKETS>5 !(7la OR 7ba OR 7bt OR 7ga OR 7gi) NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=6) FILTLVL>5 (FILTLVL~6-7 OR ETH OR BOW OR XBOW) CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Mist (5 sockets): elite bows and crossbows
+ItemDisplay[(BOW OR XBOW) ELT NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=5) FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Madness, Faith, Wrath (4 sockets): elite weapons that can roll 4+ sockets (Faith and Wrath are bows/crossbows, covered here)
+ItemDisplay[WEAPON ELT MAXSOCKETS>3 NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=4) FILTLVL>5 (FILTLVL~6-7 OR ETH OR BOW OR XBOW) CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Strict (6) and up: white Fist of the Heavens scepters (any scepter) that also roll Redemption, Holy Bolt or Holy Nova
+ItemDisplay[SCEPTER SK121>0 (SK124>0 OR SK101>0 OR SK364>0) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Strict and Stricter (6 and 7): white items with class skills fall through to Kryszard's class skill rules (same as Recommended). Every other plain base is hidden. Max: all hidden
+ItemDisplay[NMAG (ARMOR OR WEAPON) !leg !RW !((AMASTAFF OR NECSTAFF OR ASNSTAFF OR BARSTAFF OR DRUSTAFF OR PALSTAFF OR SORSTAFF) FILTLVL~6-7) !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
 //Recommended: elite body armor with enhanced defense (Kryszard's sockets: not 1-2)
 ItemDisplay[CHEST ELT NMAG !INF !RW ED>0 !SOCK~1-2 FILTLVL~4-5 CLVL>69]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
 //Recommended: elite helms that can roll 3 sockets, with enhanced defense, 0 or 3 sockets
@@ -4211,8 +4239,8 @@ ItemDisplay[ci3 NMAG !ETH SOCK=0 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CU
 ItemDisplay[(xhm OR uh9 OR usk OR urn OR ci3) !INF NMAG !RW (SOCK=0 OR SOCK=3) ED>4 FILTLVL<8]: %NAME%{%NAME%}
 ItemDisplay[(xhm OR uh9 OR usk OR urn OR ci3) !INF ETH NMAG !RW (SOCK=0 OR SOCK=3) FILTLVL<8]: %NAME%{%NAME%}
 ItemDisplay[(ci3) !INF NMAG !RW (SOCK=0 OR SOCK=3) FILTLVL<6]: %NAME%{%NAME%}
-ItemDisplay[BAR (SK128>2 OR SK141>2 OR SK146>2 OR SK149>2 OR SK368>2 OR (SK128>1 AND (SK141>1 OR SK146>1 OR SK149>1 OR SK368>1))) !INF ETH NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[DRU (((SK227>1 OR SK221>1) AND SK237>1 AND SK247>1) OR (SK240>1 AND SK245>1 AND SK250>1) OR ((SK240>2 OR SK250>2) AND SK245>2) OR (SK240>2 AND (SK245>2 OR SK250>2)) OR (SK240>2 AND SK250>0)) !INF !ETH NMAG !RW !SOCK=1 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[BAR (SK128>2 OR SK141>2 OR SK146>2 OR SK149>2 OR SK368>2 OR (SK128>1 AND (SK141>1 OR SK146>1 OR SK149>1 OR SK368>1))) !INF ETH NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[DRU (((SK227>1 OR SK221>1) AND SK237>1 AND SK247>1) OR (SK240>1 AND SK245>1 AND SK250>1) OR ((SK240>2 OR SK250>2) AND SK245>2) OR (SK240>2 AND (SK245>2 OR SK250>2)) OR (SK240>2 AND SK250>0)) !INF !ETH NMAG !RW !SOCK=1 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
 ItemDisplay[BAR (SK149>2 OR SK154>2) !INF !ETH NMAG !RW (SOCK=0 OR SOCK=3)]: %NAME%{%NAME%}
 ItemDisplay[BAR (SK128>2 OR SK141>2 OR SK146>2 OR SK368>2 OR (SK128>1 AND (SK141>1 OR SK146>1 OR SK149>1 OR SK368>1))) !INF !ETH NMAG !RW (SOCK=0 OR SOCK=3)]: %NAME%{%NAME%}
 ItemDisplay[BAR (SK149>2 OR SK154>2) !INF !ETH NMAG !RW SOCK=2]: %NAME%{%NAME%}
@@ -4244,8 +4272,8 @@ ItemDisplay[(uit OR uow OR uts) !INF NMAG !RW (SOCK=0 OR SOCK=4) FILTLVL<6]: %NA
 ItemDisplay[NEC (SK67>2 OR SK74>2 OR SK94>2 OR SK75>2 OR SK70>2 OR SK84>2 OR SK83>2 OR SK89>2 OR SK92>2 OR SK93>2 OR SK79>2 OR SK80>2 OR SK85>2 OR SK95>2 OR SK374>2 OR SK381>2) !INF !ETH !SOCK=1 NMAG !RW FILTLVL<6]: %NAME%{%NAME%}
 //Weapons
 //Bows/Crossbows
-ItemDisplay[(amc OR amb) NMAG !INF !RW TABSK0>2 ED>4 (SOCK=0 OR SOCK=4 OR SOCK=5) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(amc OR amb) NMAG !INF !RW TABSK0>2 (SOCK=0 OR SOCK=4 OR SOCK=5) FILTLVL<8 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
+ItemDisplay[(amc OR amb) NMAG !INF !RW TABSK0>2 ED>4 (SOCK=0 OR SOCK=4 OR SOCK=5) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(amc OR amb) NMAG !INF !RW TABSK0>2 (SOCK=0 OR SOCK=4 OR SOCK=5) FILTLVL<8 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
 ItemDisplay[(amc OR amb) NMAG !INF !RW TABSK0>2 SOCK=3 FILTLVL<6]: %NAME%{%NAME%}
 ItemDisplay[(am1 OR am6) NMAG !INF !RW TABSK0>2 !SOCK~1-2 ED>14]: %NAME%{%NAME%}
 ItemDisplay[(am1 OR am6) NMAG !INF !RW TABSK0>2 !SOCK~1-2 ED>9 FILTLVL<8]: %NAME%{%NAME%}
@@ -4263,11 +4291,11 @@ ItemDisplay[(6lw OR 6l7 OR 6hx) NMAG !INF !RW (SOCK=0 OR SOCK~4-6) FILTLVL<6]: %
 ItemDisplay[6lb NMAG !INF !RW (SOCK=0 OR SOCK=6) ED>14 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
 ItemDisplay[6lb NMAG !INF !RW (SOCK=0 OR SOCK=6) ED>9 FILTLVL<8]: %NAME%{%NAME%}
 //Clubs
-ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 ((SK222>2 AND SK238>2) AND (SK224>2 OR SK223>2)) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
-ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK227>2 AND SK237>2 AND SK247>2) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
-ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK230>2 AND SK235>2 AND SK250>2) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
-ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK240>2 AND SK245>2 AND SK250>2) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
-ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK224>2 AND SK228>2 AND SK243>2) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 ((SK222>2 AND SK238>2) AND (SK224>2 OR SK223>2)) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK227>2 AND SK237>2 AND SK247>2) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK230>2 AND SK235>2 AND SK250>2) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK240>2 AND SK245>2 AND SK250>2) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK224>2 AND SK228>2 AND SK243>2) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
 ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK227>1 AND SK237>1 AND SK247>1) FILTLVL<6]: %NAME%{%NAME%}
 ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK230>1 AND SK235>1 AND SK250>1) FILTLVL<6]: %NAME%{%NAME%}
 ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK240>1 AND SK245>1 AND SK250>1) FILTLVL<6]: %NAME%{%NAME%}
@@ -4276,12 +4304,12 @@ ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 (SK229>2 OR SK234
 ItemDisplay[(9cl OR 9sp OR 7cl OR 7sp) NMAG !INF !RW !SOCK~1-2 SK222>2 (SK226>0 OR SK224>0)]: %NAME%{%NAME%}
 ItemDisplay[(7cl OR 7sp) NMAG !INF !RW !SOCK=1 (SK221>2 OR SK223>2 OR SK224>2 OR SK225>2 OR SK227>2 OR SK228>2 OR SK233>2 OR SK237>2 OR SK238>2 OR SK239>2 OR SK240>2 OR SK243>2 OR SK244>2 OR SK245>2 OR SK247>2 OR SK248>2 OR SK249>2 OR SK250>2) FILTLVL<6]: %NAME%{%NAME%}
 //Daggers
-ItemDisplay[(7dg OR 7di OR 7bl) ((SK254>2 OR SK255>2 OR SK270>2) AND SK275>0) !ETH !INF NMAG !RW !SOCK=1 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(7dg OR 7di OR 7bl) ((SK254>2 OR SK255>2 OR SK270>2) AND SK275>0) !ETH !INF NMAG !RW !SOCK=1 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
 ItemDisplay[(7dg OR 7di OR 7bl) (SK254>2 OR SK255>2 OR SK270>2) !ETH !INF NMAG !RW !SOCK=1]: %NAME%{%NAME%}
 ItemDisplay[(7dg OR 7di OR 7bl) !ETH !INF NMAG !RW !SOCK=1 ED>14]: %NAME%{%NAME%}
 ItemDisplay[(7dg OR 7di OR 7bl) !ETH !INF NMAG !RW !SOCK=1 ED>9 FILTLVL<8]: %NAME%{%NAME%}
 ItemDisplay[(7dg OR 7di OR 7bl) !ETH !INF NMAG !RW !SOCK=1 ED>4 FILTLVL<6]: %NAME%{%NAME%}
-ItemDisplay[(kri OR 9kr OR 7kr) (SK265>2 AND SK275>0) !ETH !INF NMAG !RW !SOCK~1-2 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(kri OR 9kr OR 7kr) (SK265>2 AND SK275>0) !ETH !INF NMAG !RW !SOCK~1-2 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
 ItemDisplay[(kri OR 9kr OR 7kr) (SK265>2 OR SK73>2) !ETH !INF NMAG !RW !SOCK~1-2]: %NAME%{%NAME%}
 //Axes
 ItemDisplay[(7wa OR 72a OR 7mp) ETH !INF NMAG !RW SOCK>4 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
@@ -4312,21 +4340,21 @@ ItemDisplay[7wh !INF NMAG ETH !RW !SOCK=1 FILTLVL<8 !(FILTLVL>5 CLVL>69 !TOWN !I
 ItemDisplay[7ws NMAG !ETH !RW !SOCK=1 ED>14 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
 ItemDisplay[7ws NMAG ETH !RW !SOCK~1-2 ED>9 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
 ItemDisplay[7ws NMAG ETH !RW !SOCK~1-2 ED>4 FILTLVL<8 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(SCEPTER !scp) !INF !ETH NMAG !RW (((SK101>2 AND SK121>0) AND (SK125>0 OR SK124>0)) OR ((SK101>0 AND SK121>2) AND (SK125>0 OR SK124>0))) (SOCK=0 OR SOCK=3) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(SCEPTER !scp) !INF !ETH NMAG !RW (SK112>2 AND SK113>2) (SOCK=0 OR SOCK=3) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(wsp OR 9ws OR 7ws) SK117>2 NMAG !RW (SOCK=0 OR SOCK=5) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(wsp OR 9ws OR 7ws) (SK99>2 OR SK109>2 OR SK118>2) !INF NMAG !RW (SOCK=0 OR SOCK=5) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(wsp OR 9ws OR 7ws) (SK100>2 AND SK108>2 AND SK125>2) !INF !ETH NMAG !RW (SOCK=0 OR SOCK=4) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(SCEPTER !scp) !INF !ETH NMAG !RW (((SK101>2 AND SK121>0) AND (SK125>0 OR SK124>0)) OR ((SK101>0 AND SK121>2) AND (SK125>0 OR SK124>0))) (SOCK=0 OR SOCK=3) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(SCEPTER !scp) !INF !ETH NMAG !RW (SK112>2 AND SK113>2) (SOCK=0 OR SOCK=3) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(wsp OR 9ws OR 7ws) SK117>2 NMAG !RW (SOCK=0 OR SOCK=5) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(wsp OR 9ws OR 7ws) (SK99>2 OR SK109>2 OR SK118>2) !INF NMAG !RW (SOCK=0 OR SOCK=5) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(wsp OR 9ws OR 7ws) (SK100>2 AND SK108>2 AND SK125>2) !INF !ETH NMAG !RW (SOCK=0 OR SOCK=4) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
 ItemDisplay[7ws NMAG !ETH !RW !SOCK=1 ED>9 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
-ItemDisplay[(SCEPTER !scp) !INF !ETH NMAG !RW ((SK101>2 OR SK121>2) AND (SK125>0 OR SK124>0)) (SOCK=0 OR SOCK=3) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
-ItemDisplay[(SCEPTER !scp) !INF !ETH NMAG !RW (SK112>2 AND SK113>0) (SOCK=0 OR SOCK=3) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
-ItemDisplay[(wsp OR 9ws OR 7ws) (SK99>2 OR SK109>2 OR SK118>2) !INF NMAG !RW SOCK=4 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
-ItemDisplay[(wsp OR 9ws OR 7ws) (SK99>2 OR SK109>2 OR SK118>2) !INF NMAG !RW (SOCK=0 OR SOCK=4) FILTLVL<8 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
-ItemDisplay[(wsp OR 9ws OR 7ws) SK117>0 NMAG !RW (SOCK=0 OR SOCK=5) PALADIN FILTLVL<8 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
+ItemDisplay[(SCEPTER !scp) !INF !ETH NMAG !RW ((SK101>2 OR SK121>2) AND (SK125>0 OR SK124>0)) (SOCK=0 OR SOCK=3) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[(SCEPTER !scp) !INF !ETH NMAG !RW (SK112>2 AND SK113>0) (SOCK=0 OR SOCK=3) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[(wsp OR 9ws OR 7ws) (SK99>2 OR SK109>2 OR SK118>2) !INF NMAG !RW SOCK=4 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[(wsp OR 9ws OR 7ws) (SK99>2 OR SK109>2 OR SK118>2) !INF NMAG !RW (SOCK=0 OR SOCK=4) FILTLVL<8 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
+ItemDisplay[(wsp OR 9ws OR 7ws) SK117>0 NMAG !RW (SOCK=0 OR SOCK=5) PALADIN FILTLVL<8 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
 ItemDisplay[7ws NMAG ETH !RW !SOCK=1 FILTLVL<8 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
-ItemDisplay[(SCEPTER !scp) !INF !ETH NMAG !RW (SK101>2 OR SK112>2 OR SK121>2) (SOCK=0 OR SOCK=3) PALADIN FILTLVL<8 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
+ItemDisplay[(SCEPTER !scp) !INF !ETH NMAG !RW (SK101>2 OR SK112>2 OR SK121>2) (SOCK=0 OR SOCK=3) PALADIN FILTLVL<8 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
 ItemDisplay[7ws NMAG !ETH !RW !SOCK=1 ED>4 FILTLVL<8 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
-ItemDisplay[(wsp OR 9ws OR 7ws) SK117>0 NMAG !RW (SOCK=0 OR SOCK=5) FILTLVL<8 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
+ItemDisplay[(wsp OR 9ws OR 7ws) SK117>0 NMAG !RW (SOCK=0 OR SOCK=5) FILTLVL<8 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
 ItemDisplay[(SCEPTER !scp) !INF !ETH NMAG !RW (SK101>2 OR SK112>2 OR SK121>2) (SOCK=0 OR SOCK=3) FILTLVL<8]: %NAME%{%NAME%}
 ItemDisplay[(wsp OR 9ws OR 7ws) (SK100>1 AND SK108>1 AND SK125>1) !INF !ETH NMAG !RW (SOCK=0 OR SOCK=4)]: %NAME%{%NAME%}
 ItemDisplay[(wsp OR 9ws OR 7ws) (SK100>2 OR SK108>2 OR SK125>2) !INF !ETH NMAG !RW (SOCK=0 OR SOCK=4) FILTLVL<8]: %NAME%{%NAME%}
@@ -4357,23 +4385,23 @@ ItemDisplay[(7fb OR 7gd OR 7ls) NMAG !RW !INF !ETH !SOCK~1-2 (BARARIAN OR FILTLV
 ItemDisplay[fla NMAG !RW !INF (SOCK=0 OR SOCK>2) FILTLVL<6]: %NAME%{%NAME%}
 ItemDisplay[fla NMAG !RW !INF SOCK>3 FILTLVL<8]: %NAME%{%NAME%}
 //Wands
-ItemDisplay[WAND !(wnd OR ywn OR 9wn) ((SK66>1 OR SK87>1 OR SK91>1) AND ((SK367>1 AND (SK68>1 OR SK95>1)) OR (SK68>1 AND (SK367>1 OR SK95>1)))) !SOCK=1 NMAG !RW !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[WAND !(wnd OR ywn OR 9wn) (((SK87>0 OR SK91>0) AND (SK95>0 OR SK68>0) AND (SK367>0)) OR ((SK87>0 OR SK91>0) AND (SK95>0 AND SK68>0))) !SOCK=1 NMAG !RW !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[WAND !(wnd OR ywn OR 9wn) (((SK87>0 OR SK91>0) AND (SK95>2 OR SK68>2 OR SK367>2))) !SOCK=1 NMAG !RW !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[WAND !(wnd OR ywn OR 9wn) ((SK75>2 OR SK85>2 OR SK94>2) AND SK79>2) !SOCK=1 NMAG !RW !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[WAND !(wnd OR ywn OR 9wn) ((SK75>2 OR SK85>2) AND ((SK79>1 AND SK66>1) OR (SK79>0 AND SK66>2) OR (SK79>2 AND SK66>0))) !SOCK=1 NMAG !RW !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[WAND !(wnd OR ywn OR 9wn) ((SK94>2 AND SK79>1 AND SK91>1) OR (SK94>2 AND SK79>2 AND SK91>0) OR (SK94>2 AND SK79>0 AND SK91>2)) !SOCK=1 NMAG !RW !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[WAND !(wnd OR ywn OR 9wn) (SK87>0 AND SK95>0 AND (SK367>0 OR SK68>0 OR SK79>0 OR SK90>0 OR SK85>0 OR SK75>0 OR SK66>0)) !SOCK=1 NMAG !RW !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[WAND !(wnd OR ywn OR 9wn) (SK91>0 AND SK95>0 AND (SK367>0 OR SK68>0 OR SK79>0 OR SK94>0)) !SOCK=1 NMAG !RW !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[WAND !(wnd OR ywn OR 9wn) ((SK66>1 OR SK87>1 OR SK91>1) AND ((SK367>1 AND (SK68>1 OR SK95>1)) OR (SK68>1 AND (SK367>1 OR SK95>1)))) !SOCK=1 NMAG !RW !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[WAND !(wnd OR ywn OR 9wn) (((SK87>0 OR SK91>0) AND (SK95>0 OR SK68>0) AND (SK367>0)) OR ((SK87>0 OR SK91>0) AND (SK95>0 AND SK68>0))) !SOCK=1 NMAG !RW !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[WAND !(wnd OR ywn OR 9wn) (((SK87>0 OR SK91>0) AND (SK95>2 OR SK68>2 OR SK367>2))) !SOCK=1 NMAG !RW !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[WAND !(wnd OR ywn OR 9wn) ((SK75>2 OR SK85>2 OR SK94>2) AND SK79>2) !SOCK=1 NMAG !RW !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[WAND !(wnd OR ywn OR 9wn) ((SK75>2 OR SK85>2) AND ((SK79>1 AND SK66>1) OR (SK79>0 AND SK66>2) OR (SK79>2 AND SK66>0))) !SOCK=1 NMAG !RW !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[WAND !(wnd OR ywn OR 9wn) ((SK94>2 AND SK79>1 AND SK91>1) OR (SK94>2 AND SK79>2 AND SK91>0) OR (SK94>2 AND SK79>0 AND SK91>2)) !SOCK=1 NMAG !RW !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[WAND !(wnd OR ywn OR 9wn) (SK87>0 AND SK95>0 AND (SK367>0 OR SK68>0 OR SK79>0 OR SK90>0 OR SK85>0 OR SK75>0 OR SK66>0)) !SOCK=1 NMAG !RW !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[WAND !(wnd OR ywn OR 9wn) (SK91>0 AND SK95>0 AND (SK367>0 OR SK68>0 OR SK79>0 OR SK94>0)) !SOCK=1 NMAG !RW !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
 ItemDisplay[WAND !(wnd OR ywn OR 9wn) (SK67>2 OR SK74>2 OR SK94>2 OR SK75>2 OR SK70>2 OR SK84>2 OR SK83>2 OR SK89>2 OR SK92>2 OR SK93>2 OR SK79>2 OR SK80>2 OR SK85>2 OR SK95>2 OR SK374>2 OR SK381>2) !SOCK=1 NMAG !RW FILTLVL<6]: %NAME%{%NAME%}
 ItemDisplay[WAND !(wnd OR ywn OR 9wn) SK87>0 AND SK95>0 !SOCK=1 NMAG !RW]: %NAME%{%NAME%}
 ItemDisplay[WAND !(wnd OR ywn OR 9wn) SK91>0 AND SK95>0 !SOCK=1 NMAG !RW]: %NAME%{%NAME%}
 //Staves
-ItemDisplay[(6ws OR 6cs OR 6bs OR 6ls) (SK48>2 OR SK49>2 OR SK38>2 OR SK53>2 OR SK57>2 OR SK63>2 OR SK383>2 OR SK376>2 OR SK61>2 OR SK51>2 OR SK47>2) NMAG !RW (SOCK=0 OR SOCK=4) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(8ws OR 6ws) ((SK44>2 OR SK64>2 OR SK65>2 OR SK59>2 OR SK369>2) OR ((SK44>1 OR SK64>1 OR SK59>1 OR SK369>1) AND SK65>0)) NMAG !RW (SOCK=0 OR SOCK=5) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(6ws OR 6cs OR 6bs OR 6ls) (SK48>2 OR SK49>2 OR SK38>2 OR SK53>2 OR SK57>2 OR SK63>2 OR SK383>2 OR SK376>2 OR SK61>2 OR SK51>2 OR SK47>2) NMAG !RW (SOCK=0 OR SOCK=4) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(8ws OR 6ws) ((SK44>2 OR SK64>2 OR SK65>2 OR SK59>2 OR SK369>2) OR ((SK44>1 OR SK64>1 OR SK59>1 OR SK369>1) AND SK65>0)) NMAG !RW (SOCK=0 OR SOCK=5) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
 ItemDisplay[(6ws OR 6cs OR 6bs OR 6ls) NMAG !INF !RW !SOCK=1 ED>14 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
 ItemDisplay[6ws NMAG !INF !RW !SOCK~1-3 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(cst OR bst OR 8cs OR 8bs OR 6cs OR 6bs OR wst OR 8ws OR 6ws OR 6ls) (SK58>2 OR (SK58>0 AND SK50>0)) NMAG !RW (SOCK=0 OR SOCK=4 OR SOCK=5) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[(cst OR bst OR 8cs OR 8bs OR 6cs OR 6bs OR wst OR 8ws OR 6ws OR 6ls) (SK58>2 OR (SK58>0 AND SK50>0)) NMAG !RW (SOCK=0 OR SOCK=4 OR SOCK=5) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
 ItemDisplay[(6ws OR 6cs OR 6bs OR 6ls) NMAG !INF !RW !SOCK=1 ED>9 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
 ItemDisplay[(6ws OR 6cs OR 6bs OR 6ls) NMAG !INF !RW !SOCK=1 ED>4 FILTLVL<8 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
 ItemDisplay[(6ws OR 6cs OR 6bs OR 6ls) NMAG !INF !RW !SOCK~1-3 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
@@ -4400,23 +4428,23 @@ ItemDisplay[((POLEARM OR SPEAR) !JAV ELT) NMAG ETH !INF !RW SOCK~3-4]: %NAME%{%N
 ItemDisplay[((POLEARM OR SPEAR) ELT) NMAG ETH !INF !RW SOCK~3-4 NECROMANCER]: %NAME%{%NAME%}
 ItemDisplay[((POLEARM OR SPEAR) ELT) NMAG !INF !RW SOCK~3-4 NECROMANCER FILTLVL<8]: %NAME%{%NAME%}
 ItemDisplay[((POLEARM OR SPEAR) EXC) NMAG ETH !INF !RW SOCK~3-4 NECROMANCER FILTLVL<8]: %NAME%{%NAME%}
-ItemDisplay[(amd OR ame) TABSK2>2 !ETH !INF NMAG !RW (SOCK=0 OR SOCK=4) ED>14 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(amd OR ame) TABSK2>2 !ETH !INF NMAG !RW (SOCK=0 OR SOCK=4) ED>9 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
-ItemDisplay[(amd OR ame) TABSK2>2 !ETH !INF NMAG !RW (SOCK=0 OR SOCK=4) ED>4 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
+ItemDisplay[(amd OR ame) TABSK2>2 !ETH !INF NMAG !RW (SOCK=0 OR SOCK=4) ED>14 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(amd OR ame) TABSK2>2 !ETH !INF NMAG !RW (SOCK=0 OR SOCK=4) ED>9 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[(amd OR ame) TABSK2>2 !ETH !INF NMAG !RW (SOCK=0 OR SOCK=4) ED>4 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
 ItemDisplay[(amd OR ame) TABSK2>2 !ETH !INF NMAG !RW (SOCK=0 OR SOCK=4) FILTLVL<6]: %NAME%{%NAME%}
 //Claws
-ItemDisplay[((SIN ELT) OR 9tw OR 9lw) (SK275>0 OR SK276>0 OR SK278>0 OR SK277>0 OR SK252>0 OR SK263>0) !INF ETH NMAG !RW (SOCK=0 OR SOCK=3) ED>4 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[((SIN ELT) OR 9tw OR 9lw) ((SK275>0 OR SK276>0 OR SK278>0 OR SK277>0 OR SK252>0 OR SK263>0) AND (SK257>2 OR SK266>2)) !INF ETH NMAG !RW !SOCK=1 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(9tw OR 7tw) (SK262>2 OR SK271>2) !INF NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(9tw OR 7tw) (SK252>2 AND SK263>2) !INF NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(9tw OR 7tw) SK257>2 AND (SK252>2 OR SK263>2 OR SK275>0) !INF NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[(9tw OR 7tw) (SK259>2 OR SK262>2 OR SK271>2 OR SK274>2 OR SK269>2 OR SK366>2 OR SK280>2 OR SK265>2) !INF NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[((SIN ELT) OR 9tw OR 9lw) (SK275>0 OR SK276>0 OR SK278>0 OR SK277>0 OR SK252>0 OR SK263>0) !INF ETH NMAG !RW (SOCK=0 OR SOCK=3) ED>4 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[((SIN ELT) OR 9tw OR 9lw) ((SK275>0 OR SK276>0 OR SK278>0 OR SK277>0 OR SK252>0 OR SK263>0) AND (SK257>2 OR SK266>2)) !INF ETH NMAG !RW !SOCK=1 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(9tw OR 7tw) (SK262>2 OR SK271>2) !INF NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(9tw OR 7tw) (SK252>2 AND SK263>2) !INF NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(9tw OR 7tw) SK257>2 AND (SK252>2 OR SK263>2 OR SK275>0) !INF NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(9tw OR 7tw) (SK259>2 OR SK262>2 OR SK271>2 OR SK274>2 OR SK269>2 OR SK366>2 OR SK280>2 OR SK265>2) !INF NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
 ItemDisplay[7xf ETH NMAG !INF !RW !SOCK=1 ED>9 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
 ItemDisplay[7xf ETH NMAG !INF !RW !SOCK=1 ED>4 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
-ItemDisplay[((SIN ELT) OR 9tw OR 9lw) (SK275>0 OR SK276>0 OR SK278>0 OR SK277>0 OR SK252>0 OR SK263>0) !INF ETH NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[((SIN ELT) OR 9tw OR 9lw) (SK275>0 OR SK276>0 OR SK278>0 OR SK277>0 OR SK252>0 OR SK263>0) !INF ETH NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
 ItemDisplay[7xf ETH NMAG !INF !RW !SOCK=1 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
-ItemDisplay[SIN !(ktr OR wrb OR axf OR ces) SK278>2 AND (SK258>2 OR SK267>2 OR SK277>2) !INF NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
-ItemDisplay[((SIN ELT) OR 9tw OR 9lw) (SK257>2 OR SK266>2) !INF ETH NMAG !RW !SOCK=1 FILTLVL<8 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
+ItemDisplay[SIN !(ktr OR wrb OR axf OR ces) SK278>2 AND (SK258>2 OR SK267>2 OR SK277>2) !INF NMAG !RW (SOCK=0 OR SOCK=3) !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
+ItemDisplay[((SIN ELT) OR 9tw OR 9lw) (SK257>2 OR SK266>2) !INF ETH NMAG !RW !SOCK=1 FILTLVL<8 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
 ItemDisplay[((SIN ELT) OR 9tw OR 9lw) ((SK254>2 OR SK252>2 OR SK255>2 OR SK260>2 OR SK275>2) OR ((SK254>0 OR SK255>0 OR SK260>0) AND (SK275>0 AND SK276>0)) OR ((SK254>1 OR SK255>1 OR SK260>1) AND (SK275>0 OR SK276>0 OR SK278>0))) !INF !ETH NMAG !RW (SOCK=0 OR SOCK=2) FILTLVL<6]: %NAME%{%NAME%}
 ItemDisplay[SIN !(ktr OR wrb OR axf OR ces) (SK254>2 OR SK255>2 OR SK259>2 OR SK260>2 OR SK262>2 OR SK266>2 OR SK267>2 OR SK271>2 OR SK272>2 OR SK273>2 OR SK276>2 OR SK277>2 OR SK278>2 OR SK265>2 OR (SK278>1 AND SK265>1) OR SK366>2 OR SK280>2 OR SK252>2 OR SK257>2) !INF NMAG !RW (SOCK=0 OR SOCK=3) FILTLVL<6]: %NAME%{%NAME%}
 ItemDisplay[((SIN ELT) OR 9tw OR 9lw) !INF ETH NMAG !RW !SOCK=1 FILTLVL<6]: %NAME%{%NAME%}
@@ -4426,9 +4454,9 @@ ItemDisplay[(7ja OR 7pi OR 7s7 OR 7gl OR 7ts OR 7ta) NMAG !RW !INF ETH !SOCK=1 E
 ItemDisplay[(7ja OR 7pi OR 7s7 OR 7gl OR 7ts OR 7ta) NMAG !RW !INF ETH !SOCK=1 ED>4 FILTLVL<6 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
 ItemDisplay[(7ja OR 7pi OR 7s7 OR 7gl OR 7ts OR 7ta) (BARBARIAN OR FILTLVL<2) NMAG ETH (ALVL>74 OR CRAFTALVL>74) SOCK=0 FILTLVL<6 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%} //imbue base
 ItemDisplay[(7ja OR 7pi OR 7s7 OR 7gl OR 7ts OR 7ta) NMAG !RW !INF ETH !SOCK=1 (BARARIAN OR FILTLVL<2) FILTLVL<6]: %NAME%{%NAME%}
-ItemDisplay[amf TABSK2>2 NMAG !RW !INF ETH !SOCK=1 ED>14 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[amf TABSK2>2 NMAG !RW !INF ETH !SOCK=1 ED>9 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
-ItemDisplay[amf TABSK2>2 NMAG !RW !INF ETH !SOCK=1 ED>4 FILTLVL<6 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
+ItemDisplay[amf TABSK2>2 NMAG !RW !INF ETH !SOCK=1 ED>14 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[amf TABSK2>2 NMAG !RW !INF ETH !SOCK=1 ED>9 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-7%%NAME%{%NAME%}
+ItemDisplay[amf TABSK2>2 NMAG !RW !INF ETH !SOCK=1 ED>4 FILTLVL<6 !(FILTLVL>7 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%}
 ItemDisplay[(am5 OR ama OR amf) (AMAZON OR FILTLVL<2) NMAG ETH (ALVL>59 OR CRAFTALVL>59) SOCK=0 FILTLVL<6 !(FILTLVL>5 CLVL>69 !TOWN !INVENTORY !STASH !CUBE !EQUIPPED !MERC)]: %DOT-D6%%TIER-3%%NAME%{%NAME%} //imbue base
 ItemDisplay[amf TABSK2>2 NMAG !RW !INF ETH !SOCK=1 (AMAZON OR FILTLVL<2) FILTLVL<6]: %NAME%{%NAME%}
 //Sorc Orbs
