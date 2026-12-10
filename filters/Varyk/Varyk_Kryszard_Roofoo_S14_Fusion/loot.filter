@@ -19,7 +19,7 @@ ItemDisplayFilterName[]: Stricter Filter
 ItemDisplayFilterName[]: Max-Strictness Filter
 
 //Show info about current Filter Level in description of Horadric Cube
-ItemDisplay[box]:%NAME%{%NAME%%NL%%GRAY%item.filter ver 14.0.2 S14 grail merge %BLACK%| %GRAY% updated: 2026-12-08}%CONTINUE%
+ItemDisplay[box]:%NAME%{%NAME%%NL%%GRAY%item.filter ver 14.0.2 S14 grail merge %BLACK%| %GRAY% updated: 2026-12-09}%CONTINUE%
 ItemDisplay[box FILTLVL=0]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%0 - %TAN%Show All Items%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 ItemDisplay[box FILTLVL=1]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%1 - %TAN%Hide Just Trash Items%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 ItemDisplay[box FILTLVL=2]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%2 - %TAN%More Notify%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
@@ -27,7 +27,7 @@ ItemDisplay[box FILTLVL=3]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Setting
 ItemDisplay[box FILTLVL=4]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%4 - %TAN%Recommended%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 ItemDisplay[box FILTLVL=5]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%5 - %TAN%Recommended %WHITE%- %RED%w/o Potions%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 ItemDisplay[box FILTLVL=6]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%6 - %ORANGE%Strict Filter %WHITE%- %RED%w/o Potions and Flawless Gems/Skulls %WHITE%(Rejuvs still show)%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
-ItemDisplay[box FILTLVL=7]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%7 - %ORANGE%Stricter Filter %WHITE%- %RED%Strict, minus magic Large Charms, merc and crafting bases and own-class pelts/paladin shields (see README)%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
+ItemDisplay[box FILTLVL=7]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%7 - %ORANGE%Stricter Filter %WHITE%- %RED%See README for details%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 ItemDisplay[box FILTLVL=8]: %NAME%{%NAME%%NL%%WHITE%You Can Change it in Settings%NL%8 - %RED%Max-Strictness Filter%NL%%TAN% Note%WHITE%: Kryszard's PD2 Loot-Filter level:%NL%}
 
 //DEFINE ALIASES
@@ -55,15 +55,15 @@ Alias[PD2GGUNIETH1]: ((utp OR uhc OR 7vo) UNI ETH !ID)
 //GG PD2 UNIQUES
 Alias[PD2GGUNI1]: ((baf OR 7qs OR utg) UNI !ID)
 //OK PD2 UNIQUES only when ETH - Weapons
-Alias[PD2OKUNIETH1]: ((7cm OR 7fb OR 7st OR 9b8) UNI ETH !ID)
+Alias[PD2OKUNIETH1]: ((7cm OR 7fb OR 7st) UNI ETH !ID)
 //OK PD2 UNIQUES - Armors
-Alias[PD2OKUNI1]: ((drf OR utp OR ned OR ung OR urg OR drc OR paf OR dr6 OR neg OR uhc OR aqv3 OR cqv3 OR uhl OR pab) UNI !ID)
+Alias[PD2OKUNI1]: ((drf OR utp OR ned OR ung OR drc OR paf OR dr6 OR uhc OR aqv3 OR cqv3 OR pab) UNI !ID)
 //OK PD2 UNIQUES - Weapons
-Alias[PD2OKUNI2]: ((ame OR uuc OR urs OR 7tw OR amc OR 7xf OR 6hb OR 6bs OR obd OR obe OR 7yw OR 7vo) UNI !ID)
+Alias[PD2OKUNI2]: ((uuc OR urs OR 7tw OR amc OR 6bs OR obe OR 7xf) UNI !ID)
 //Lower Value PD2 UNIQUES when ETH
 Alias[PD2LOWUNIETH1]: ((am5) UNI ETH !ID)
 //Lower Value PD2 UNIQUES
-Alias[PD2LOWUNI1]: ((ba6 OR dr2 OR ne6 OR ulb OR ulg OR 7di OR 7cm OR 7fb OR aqv2 OR cqv2 OR 7st OR 9b8) UNI !ID)
+Alias[PD2LOWUNI1]: ((ba6 OR ulb OR ulg OR 7cm OR 7fb OR aqv2 OR cqv2 OR 7st OR 6hb OR 7vo OR 7yw OR obd OR uhl OR neg OR urg) UNI !ID)
 //PD2 Uniques worth notifying
 Alias[PD2NOTIFYUNI1]: ((9ar OR ob6 OR am5 OR pa3 OR ba7 OR ob7) UNI !ID)
 
@@ -75,7 +75,7 @@ Alias[LODGGUNI1]: ((rin OR amu OR 6ws OR uar OR ulc OR urn OR uap OR ci3 OR xtb 
 //OK UNIQUES only when ETH - Armors
 Alias[LODOKUNIETH1]: ((xpl) UNI ETH !ID)
 //OK UNIQUES only when ETH - Weapons
-Alias[LODOKUNIETH2]: ((7gi OR 7m7 OR 7gl OR 7b8 OR 7bk OR 7ha OR 7b7 OR 7sr OR 9la OR 8ls OR 7ga OR amd) UNI ETH !ID)
+Alias[LODOKUNIETH2]: ((7gi OR 7m7 OR 7b8 OR 7bk OR 7ha OR 7b7 OR 7sr OR 9la OR 8ls OR 7ga OR amd) UNI ETH !ID)
 //belts
 Alias[LODOKUNI1]: ((ztb OR zlb OR zvb OR zhb OR umc OR uvc) UNI !ID)
 //armors
@@ -89,14 +89,14 @@ Alias[LODOKUNI5]: ((lbt OR xhb OR uhb OR xvb) UNI !ID)
 //shields
 Alias[LODOKUNI6]: ((nee OR pa9 OR nea OR uts OR uow OR xow OR pae OR nef OR pac) UNI !ID)
 //weapons
-Alias[LODOKUNI7]: ((7ts OR 7s8 OR 9bw OR 7wc OR 7bw OR 7ws OR 7fl OR 7cr OR 7gm OR oba OR ama OR obc OR amf OR 7wh OR 7p7 OR 7wa OR 7lw OR 8mx) UNI !ID)
+Alias[LODOKUNI7]: ((7ts OR 7s8 OR 9bw OR 7wc OR 7bw OR 7ws OR 7fl OR 7cr OR 7gm OR ama OR obc OR amf OR 7wh OR 7p7 OR 7wa OR 7lw OR 8mx OR 7bl OR xtg OR amd OR 8ws OR 6sw) UNI !ID)
 //OK/Lower Value UNIQUES only when ETH
-Alias[LODLOWUNIETH1]: ((mau OR 9st OR uvb OR 9m9) UNI ETH !ID)
+Alias[LODLOWUNIETH1]: ((mau OR uvb OR 9m9) UNI ETH !ID)
 //OK/Lower Value UNIQUES
-Alias[LODLOWUNI1]: ((7pa OR 7bt OR ltp OR xcl OR 9tw OR xtp OR xth OR 7kr OR xpl OR xld OR 7b7 OR 8hx OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ha OR 7ls OR 7bl OR 6hx OR uml OR upk OR 7gl OR 9gm OR 7br OR ush OR 8ls OR bad OR 6sw OR 8cb OR 8s8 OR kit OR 8ws OR tgl OR umb OR 7mp OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR amd OR 8rx OR xtg OR xhg OR xsh OR 7dg) UNI !ID)
+Alias[LODLOWUNI1]: ((7pa OR ltp OR xtp OR xth OR xpl OR xld OR 7b7 OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ls OR 6hx OR upk OR ush OR 8ls OR bad OR 8cb OR 8s8 OR kit OR tgl OR umb OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR 8rx OR xhg OR xsh OR oba OR mbt OR uvb) UNI !ID)
 //Uniques worth notifying
 //Armors
-Alias[LODNOTIFYUNI1]: ((brs OR fld OR xkp OR xul OR xlm OR drb OR 9sp OR mbt OR rng OR xng OR xui OR spl OR xmg OR xsk OR xml OR xlb OR xap OR xrs OR gth OR (BELT !(vbl OR hbl)) OR skp OR xhl OR xrn OR vbt OR uvb OR lgl OR vgl OR mgl OR hgl OR xlg OR xvg OR xts OR xrg OR xar) UNI !ID)
+Alias[LODNOTIFYUNI1]: ((brs OR fld OR xkp OR xul OR xlm OR drb OR 9sp OR rng OR xng OR xui OR spl OR xmg OR xsk OR xml OR xlb OR xap OR xrs OR gth OR (BELT !(vbl OR hbl)) OR skp OR xhl OR xrn OR vbt OR uvb OR lgl OR vgl OR mgl OR hgl OR xlg OR xvg OR xts OR xrg OR xar) UNI !ID)
 //Weapons
 Alias[LODNOTIFYUNI2]: (((8lb OR 92h OR 9wc OR 92h OR 6rx OR 9gw OR 7m7 OR 9cl OR mau OR 7sr OR 9ba OR 72a OR 7o7 OR 9yw OR 9fc OR 9kr OR 6l7 OR dgr OR 9ma OR 9wh OR 9ws OR 6cs OR 7gs OR 9sb OR 9bs OR 9tr OR 9la OR 9s8 OR 9m9) OR (ELT (THROWING OR JAV)) OR 7sp) UNI !ID)
 
@@ -112,7 +112,8 @@ Alias[NOTIFYSET1]: (((ARMOR OR WEAPON OR QUIVER) (EXC OR ELT OR ci0 OR ba5 OR lb
 
 //NMAG ITEMS WITH ED TO SHOW EXACT ED VALUES 
 //Armors
-Alias[EDARMOR]: ((((CHEST OR (HELM !(BAR OR DRU)) OR (SHIELD !(DIN OR NEC))) ELT) OR (DIN (RES>19 OR AR>100)) OR (gth OR ful OR aar) OR (xng OR xcl OR xhn OR xrs OR xpl OR xlt OR xld OR xtp) OR ci3 OR xsh OR xpk OR xhm OR (RW ARMOR)) !SOCK=1 !INF SUP NMAG ED>4)
+//Varyk: any body armor with 18%+ enhanced defense also shows its ED% (matches the Strict base rules)
+Alias[EDARMOR]: ((((CHEST OR (HELM !(BAR OR DRU)) OR (SHIELD !(DIN OR NEC))) ELT) OR (CHEST ED>17) OR (DIN (RES>19 OR AR>100)) OR (gth OR ful OR aar) OR (xng OR xcl OR xhn OR xrs OR xpl OR xlt OR xld OR xtp) OR ci3 OR xsh OR xpk OR xhm OR (RW ARMOR)) !SOCK=1 !INF SUP NMAG ED>4)
 //Weapons
 Alias[EDWEAPON]: ((((WEAPON !SIN !SOR !WAND !SCEPTER !STAFF !(clb OR 9cl OR 7cl OR spc OR 9sp OR 7sp) !DAGGER) ELT) OR 8rx OR (RW WEAPON)) !SOCK=1 !INF SUP NMAG ED>4)
 
@@ -403,8 +404,8 @@ Alias[VKWEP2H]: (gis OR 9gs OR 7gs OR bsw OR 9b9 OR 7b7 OR flb OR 9fb OR 7fb OR 
 Alias[VKWEPJAV]: (tsp OR 9ts OR 7ts OR glv OR 9gl OR 7gl OR ssp OR 9s9 OR 7s7)
 //Ethereal-only rare lines: Javelin line and Balanced Axe line (Hurlbat, Winged Axe = Lacerator base)
 Alias[VKWEPETHONLY]: (jav OR 9ja OR 7ja OR bal OR 9b8 OR 7b8)
-//Ethereal magic crafting bases (elite): Ogre Maul, Thunder Maul, Legendary Mallet, Devil Star, War Pike, Winged Axe, Ghost Glaive, Balrog Spear, Hyperion Javelin, Winged Harpoon
-Alias[VKCRAFTETH]: (7m7 OR 7gm OR 7wh OR 7mt OR 7p7 OR 7b8 OR 7gl OR 7s7 OR 7ja OR 7ts)
+//Ethereal magic crafting bases, every tier of each line (bases can be upgraded after crafting): Maul, Great Maul, War Hammer, Morning Star, Pike, Balanced Axe (Winged Axe), Glaive, Short Spear, Javelin, Throwing Spear, Great Sword (Colossus Blade), Flamberge (Colossus Sword), Giant Sword (Balrog Blade), Long Sword (Cryptic Sword)
+Alias[VKCRAFTETH]: (mau OR 9m9 OR 7m7 OR gma OR 9gm OR 7gm OR whm OR 9wh OR 7wh OR mst OR 9mt OR 7mt OR pik OR 9p9 OR 7p7 OR bal OR 9b8 OR 7b8 OR glv OR 9gl OR 7gl OR ssp OR 9s9 OR 7s7 OR jav OR 9ja OR 7ja OR tsp OR 9ts OR 7ts OR gsd OR 9gd OR 7gd OR flb OR 9fb OR 7fb OR gis OR 9gs OR 7gs OR lsd OR 9ls OR 7ls)
 
 //SOUNDS EFFECTS
 //Special Items Exclusives
@@ -422,7 +423,7 @@ ItemDisplay[(PD2GGUNIETH1 OR PD2GGUNI1 OR LODGGUNIETH1 OR LODGGUNI1) !TOWN !(GRA
 //OK Armors
 ItemDisplay[(PD2OKUNI1 OR LODOKUNIETH1 OR LODOKUNI1 OR LODOKUNI2 OR LODOKUNI3 OR LODOKUNI4 OR LODOKUNI5 OR LODOKUNI6) !TOWN !(GRAILUNI OR GRAILSET)]: %SOUNDID-2585%%NAME%{%NAME%}%CONTINUE% //object_gibbet_impact - for equipment: armors
 //OK Weapons
-ItemDisplay[(PD2OKUNIETH1 OR LODOKUNIETH2 OR PD2OKUNI2 OR LODOKUNI7) !TOWN !(GRAILUNI OR GRAILSET)]: %SOUNDID-2594%%NAME%{%NAME%}%CONTINUE% //object_malus - for equipment: weapons (plus Warriv's Warder and Spectral Plate)
+ItemDisplay[(PD2OKUNIETH1 OR LODOKUNIETH2 OR PD2OKUNI2 OR LODOKUNI7) !TOWN !(GRAILUNI OR GRAILSET)]: %SOUNDID-2594%%NAME%{%NAME%}%CONTINUE% //object_malus - for equipment: weapons (plus Warriv's Warder, Spectral Plate and Battle Gauntlets)
 //OK Set items
 ItemDisplay[(OKSETETH1 OR OKSET1) !(GRAILUNI OR GRAILSET)]: %SOUNDID-1118%%NAME%{%NAME%}%CONTINUE% //greatermummy_unholybolt_cast - for good set items
 //Super Rare Items
@@ -2259,7 +2260,7 @@ ItemDisplay[((MAG OR RARE OR CRAFT) AND ((AMASTAFF WEAPON) OR NECSTAFF OR ASNSTA
 //Health & Mana & Rejuvenation Potions
 ItemDisplay[rvl]: %PURPLE%R %WHITE%Full{%WHITE%Full Rejuvenation Potion}%CONTINUE%
 ItemDisplay[rvs]: %PURPLE%r %WHITE%35%{%PURPLE%r %WHITE%35%, Perf %YELLOW%O%WHITE%, %BLUE%Ring %WHITE%= Light Res %BLUE%Ring%NL%%WHITE%3x %PURPLE%r %WHITE%35% = %PURPLE%R%WHITE% Full%NL%%TAN% Note%WHITE%: Crafting Recipes:%NL%Rejuvenation Potion}%CONTINUE%
-ItemDisplay[rvs FILTLVL>7]: {%NAME%}%CONTINUE%
+ItemDisplay[rvs FILTLVL>6]: {%NAME%}%CONTINUE%
 ItemDisplay[hp5]: %RED%!%WHITE%Hp{%WHITE%Super Healing Potion}%CONTINUE%
 ItemDisplay[mp5]: %BLUE%!%WHITE%Mp{%WHITE%Super Mana Potion}%CONTINUE%
 ItemDisplay[hp1]: %RED%!%WHITE%minor hp{%WHITE%Minor Healing Potion}%CONTINUE%
@@ -3227,7 +3228,7 @@ ItemDisplay[(jew OR rin OR amu OR CIRC) RARE !ID]: %DOT-A8%%TAN%*%WHITE%*   %NAM
 //Recommended (4) and up: other classes' magic class items are hidden (also overrides Kryszard's magic craftable keeps for class items)
 ItemDisplay[MAG !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>3 ((DRU !DRUID) OR (BAR !BARBARIAN) OR (NEC !NECROMANCER) OR (DIN !PALADIN) OR (SOR !SORCERESS) OR (SIN !ASSASSIN) OR (VKAMA !AMAZON)) CLVL>69]: {%NAME%}
 
-//Strict (6) only: ethereal elite magic crafting bases (big mauls, War Hammer, Morning Star, Pike, Winged Axe, Glaive, Short Spear, Javelin and Harpoon lines)
+//Strict (6) only: ethereal magic crafting bases, every tier (see VKCRAFTETH)
 ItemDisplay[VKCRAFTETH MAG ETH !ID VKCLASSILVL FILTLVL=6 CLVL>69]: %DOT-A8%%NAME%
 //Strict (6) and up: no magic weapons, armor or quivers (this also turns off Kryszard's magic craftable keeps). Magic circlets, rings, amulets, jewels and charms follow Kryszard's rules
 ItemDisplay[MAG !ID (ARMOR OR WEAPON OR QUIVER) !CIRC !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
@@ -3295,10 +3296,10 @@ ItemDisplay[(7wc OR 7pa OR 7s8 OR 7vo OR 7h7 OR 7tr OR 7br OR 7st OR 7o7 OR 7sr 
 //Merc runeword bases, 18%+ enhanced damage. Strict: any. Max: ethereal only (bows and crossbows can't be ethereal, so they still show)
 //Rapture/Asylum (6 sockets): elite two-handers that can roll 6 sockets, except axes (Ogre/Thunder Maul, polearms, staves, bows, crossbows)
 ItemDisplay[WEAPON ELT MAXSOCKETS>5 !(7la OR 7ba OR 7bt OR 7ga OR 7gi) NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=6) FILTLVL>5 (FILTLVL~6-7 OR ETH OR BOW OR XBOW) CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Mist (5 sockets): elite bows and crossbows
-ItemDisplay[(BOW OR XBOW) ELT NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=5) FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Madness, Faith, Wrath (4 sockets): elite weapons that can roll 4+ sockets (Faith and Wrath are bows/crossbows, covered here)
-ItemDisplay[WEAPON ELT MAXSOCKETS>3 NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=4) FILTLVL>5 (FILTLVL~6-7 OR ETH OR BOW OR XBOW) CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Mist (5 sockets): elite bows and crossbows that can roll 5+ sockets
+ItemDisplay[(BOW OR XBOW) ELT MAXSOCKETS>4 NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=5) FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Madness, Faith, Wrath (4 sockets): elite weapons that can roll 4+ sockets, except Highland Blade (Faith and Wrath are bows/crossbows, covered here)
+ItemDisplay[WEAPON ELT MAXSOCKETS>3 !7cm NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=4) FILTLVL>5 (FILTLVL~6-7 OR ETH OR BOW OR XBOW) CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict (6) and up: white Fist of the Heavens scepters (any scepter) that also roll Redemption, Holy Bolt or Holy Nova
 ItemDisplay[SCEPTER SK121>0 (SK124>0 OR SK101>0 OR SK364>0) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict and Stricter (6 and 7): white items with class skills fall through to Kryszard's class skill rules (same as Recommended). Every other plain base is hidden. Max: all hidden
