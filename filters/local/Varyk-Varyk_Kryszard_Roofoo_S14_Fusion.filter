@@ -1,6 +1,7 @@
 //	Varyk's Kryszard and Roofoo S14 Fusion: ver 14.0.2 (based on Kryszard's PD2 Loot Filter ver 13.3.2)
 //	S14 merge: Holy Grail tags/alerts from Roofoo's S14 filter (twitch.tv/roofooevazan, made with PD2 Filter Forge),
 //	new S14 maps, towns, uniques and runewords added. All other design and settings are Kryszard's.
+//	Strictness and tier tuning with huge help from JuxtAPoser.
 //	Maintained by Varyk. 6 = Strict (no potions, rejuvs still show; no flawless gems/skulls), 7 = Stricter (see README). Strict+ = curated rare weapons and class items (see VARYK STRICTNESS RULES).
 //
 //
@@ -51,49 +52,50 @@ Alias[KNOWNMAPS]: (t11 OR t12 OR t13 OR t14 OR t15 OR t16 OR t17 OR t21 OR t22 O
 Alias[PD2UBERUNI1]: (((uh9 MAPID=137) OR uth OR utb OR 7bs OR 7qr) UNI !ID)
 Alias[PD2UBERUNI2]: ((rar OR rbe OR ram) UNI !ID)
 //GG PD2 UNIQUES only when ETH
-Alias[PD2GGUNIETH1]: ((utp OR uhc OR 7vo) UNI ETH !ID)
+Alias[PD2GGUNIETH1]: ((utp OR uhc OR 7wh OR uul OR 7b7) UNI ETH !ID)
+//Varyk: true GG uniques get the orange "pick up" display: Death's Web, Veil of Steel, Griffon's Eye, Tyrael's Might (plus the ethereal ones above: Schaefer's/Stone Crusher, Steel Carapace, Doombringer)
+Alias[PD2GGUNI1]: ((7gw OR uhm OR ci3 OR uar) UNI !ID)
 //GG PD2 UNIQUES
-Alias[PD2GGUNI1]: ((baf OR 7qs OR utg) UNI !ID)
 //OK PD2 UNIQUES only when ETH - Weapons
-Alias[PD2OKUNIETH1]: ((7cm OR 7fb OR 7st) UNI ETH !ID)
+Alias[PD2OKUNIETH1]: ((7cm OR 7fb OR 7vo) UNI ETH !ID)
 //OK PD2 UNIQUES - Armors
-Alias[PD2OKUNI1]: ((drf OR utp OR ned OR ung OR drc OR paf OR dr6 OR uhc OR aqv3 OR cqv3 OR pab) UNI !ID)
+Alias[PD2OKUNI1]: ((drf OR ned OR ung OR drc OR paf OR dr6 OR uhc OR aqv3 OR cqv3 OR pab OR utg OR baf) UNI !ID)
 //OK PD2 UNIQUES - Weapons
-Alias[PD2OKUNI2]: ((uuc OR urs OR 7tw OR amc OR 6bs OR obe OR 7xf) UNI !ID)
+Alias[PD2OKUNI2]: ((amc OR 6bs OR obe OR 7xf OR 7qs OR 9ws) UNI !ID)
 //Lower Value PD2 UNIQUES when ETH
 Alias[PD2LOWUNIETH1]: ((am5) UNI ETH !ID)
 //Lower Value PD2 UNIQUES
-Alias[PD2LOWUNI1]: ((ba6 OR ulb OR ulg OR 7cm OR 7fb OR aqv2 OR cqv2 OR 7st OR 6hb OR 7vo OR 7yw OR obd OR uhl OR neg OR urg) UNI !ID)
+Alias[PD2LOWUNI1]: ((ba6 OR ulb OR ulg OR 7cm OR 7fb OR aqv2 OR cqv2 OR 7st OR 6hb OR 7vo OR 7yw OR obd OR uhl OR neg OR urg OR utp OR urs OR uuc OR 7tw) UNI !ID)
 //PD2 Uniques worth notifying
 Alias[PD2NOTIFYUNI1]: ((9ar OR ob6 OR am5 OR pa3 OR ba7 OR ob7) UNI !ID)
 
 //LOD UNIQUES
 //GG UNIQUES only when ETH
-Alias[LODGGUNIETH1]: ((9gm OR 7gm OR 7s8 OR 7p7 OR 7wa OR 7wh OR uul) UNI ETH !ID)
+Alias[LODGGUNIETH1]: ((7gm OR 7s8 OR 7p7 OR 7wa OR 7gi) UNI ETH !ID)
 //GG UNIQUES
-Alias[LODGGUNI1]: ((rin OR amu OR 6ws OR uar OR ulc OR urn OR uap OR ci3 OR xtb OR uit OR 6lw OR 7gw OR obf OR uhm OR 7gd) UNI !ID)
+Alias[LODGGUNI1]: ((rin OR amu OR 6ws OR ulc OR urn OR uap OR xtb OR obf OR 7gd) UNI !ID)
 //OK UNIQUES only when ETH - Armors
 Alias[LODOKUNIETH1]: ((xpl) UNI ETH !ID)
 //OK UNIQUES only when ETH - Weapons
-Alias[LODOKUNIETH2]: ((7gi OR 7m7 OR 7b8 OR 7bk OR 7ha OR 7b7 OR 7sr OR 9la OR 8ls OR 7ga OR amd) UNI ETH !ID)
+Alias[LODOKUNIETH2]: ((7b8 OR 7bk OR 7sr OR 9la OR 8ls OR 7ga OR amd) UNI ETH !ID)
 //belts
-Alias[LODOKUNI1]: ((ztb OR zlb OR zvb OR zhb OR umc OR uvc) UNI !ID)
+Alias[LODOKUNI1]: ((ztb OR zlb OR zvb OR zhb OR umc OR uvc OR uit) UNI !ID)
 //armors
 Alias[LODOKUNI2]: ((xea OR uui OR xhn OR xlt OR upl OR uld OR utu OR uul) UNI !ID)
 //gloves
 Alias[LODOKUNI3]: ((uvg OR uhg OR umg) UNI !ID)
 //helmets
-Alias[LODOKUNI4]: ((xh9 OR usk OR ci2 OR baa OR bac OR dra OR dre OR uh9 OR xhm OR drd OR bae OR ulm) UNI !ID)
+Alias[LODOKUNI4]: ((usk OR ci2 OR baa OR dra OR dre OR uh9 OR xhm OR drd OR bae OR ulm) UNI !ID)
 //boots
-Alias[LODOKUNI5]: ((lbt OR xhb OR uhb OR xvb) UNI !ID)
+Alias[LODOKUNI5]: ((xhb OR uhb OR xvb) UNI !ID)
 //shields
-Alias[LODOKUNI6]: ((nee OR pa9 OR nea OR uts OR uow OR xow OR pae OR nef OR pac) UNI !ID)
+Alias[LODOKUNI6]: ((pa9 OR uts OR uow OR xow OR pac) UNI !ID)
 //weapons
-Alias[LODOKUNI7]: ((7ts OR 7s8 OR 9bw OR 7wc OR 7bw OR 7ws OR 7fl OR 7cr OR 7gm OR ama OR obc OR amf OR 7wh OR 7p7 OR 7wa OR 7lw OR 8mx OR 7bl OR xtg OR amd OR 8ws OR 6sw) UNI !ID)
+Alias[LODOKUNI7]: ((7s8 OR 7wc OR 7ws OR 7fl OR 7cr OR 7gm OR obc OR amf OR 7wh OR 7p7 OR 7wa OR 7lw OR 7bl OR xtg OR amd OR 8ws OR 6sw OR 6lw) UNI !ID)
 //OK/Lower Value UNIQUES only when ETH
-Alias[LODLOWUNIETH1]: ((mau OR uvb OR 9m9) UNI ETH !ID)
+Alias[LODLOWUNIETH1]: ((mau OR uvb OR 9m9 OR 7ha OR 9gm) UNI ETH !ID)
 //OK/Lower Value UNIQUES
-Alias[LODLOWUNI1]: ((7pa OR ltp OR xtp OR xth OR xpl OR xld OR 7b7 OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ls OR 6hx OR upk OR ush OR 8ls OR bad OR 8cb OR 8s8 OR kit OR tgl OR umb OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR 8rx OR xhg OR xsh OR oba OR mbt OR uvb) UNI !ID)
+Alias[LODLOWUNI1]: ((7pa OR ltp OR xtp OR xth OR xpl OR xld OR 7b7 OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ls OR 6hx OR upk OR ush OR 8ls OR bad OR 8cb OR 8s8 OR kit OR tgl OR umb OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR 8rx OR xhg OR xsh OR oba OR mbt OR uvb OR nef OR bac OR 7bw OR xh9 OR 8mx OR nee OR 9bw OR 7ts OR 7m7 OR 8l8 OR 8lw OR lgl OR vgl OR vbl OR ful OR gsd OR xlb OR hgl OR gth OR xvg OR xng OR xmg OR flb OR xap OR xrn OR xul OR 7gs OR 6rx OR 7bk) UNI !ID)
 //Uniques worth notifying
 //Armors
 Alias[LODNOTIFYUNI1]: ((brs OR fld OR xkp OR xul OR xlm OR drb OR 9sp OR rng OR xng OR xui OR spl OR xmg OR xsk OR xml OR xlb OR xap OR xrs OR gth OR (BELT !(vbl OR hbl)) OR skp OR xhl OR xrn OR vbt OR uvb OR lgl OR vgl OR mgl OR hgl OR xlg OR xvg OR xts OR xrg OR xar) UNI !ID)
@@ -102,11 +104,10 @@ Alias[LODNOTIFYUNI2]: (((8lb OR 92h OR 9wc OR 92h OR 6rx OR 9gw OR 7m7 OR 9cl OR
 
 //SET PARTS
 //OK SET parts when ETH
-Alias[OKSETETH1]: ((7fb OR 7gd OR 7ls OR 7m7 OR 7qr) SET ETH !ID)
 //OK SET parts
-Alias[OKSET1]: ((uar OR ci3 OR 7qr OR uth OR paf OR urn OR 7ws) SET !ID)
+Alias[OKSET1]: ((paf OR urn OR 7ws) SET !ID)
 //OK/Lower Value SET parts
-Alias[LOWSET1]: ((amu OR rin OR tow) SET !ID)
+Alias[LOWSET1]: (((rin OR tow OR xmg OR uar OR 7qr OR uth OR xar OR ne9) SET !ID) OR ((7fb OR 7gd) SET ETH !ID))
 //Sets worth notifying
 Alias[NOTIFYSET1]: (((ARMOR OR WEAPON OR QUIVER) (EXC OR ELT OR ci0 OR ba5 OR lbt) !(9vo OR xcl OR xrn)) SET !ID)
 
@@ -401,6 +402,8 @@ Alias[VKWEPBOW]: (lbw OR 8lb OR 6lb OR lbb OR 8l8 OR 6l7 OR sbb OR 8s8 OR 6s7 OR
 //Two-handers: Giant Sword, Bastard Sword, Flamberge, Great Sword, both Maul lines, Pike line, Battle/Great/Giant Axe lines
 Alias[VKWEP2H]: (gis OR 9gs OR 7gs OR bsw OR 9b9 OR 7b7 OR flb OR 9fb OR 7fb OR gsd OR 9gd OR 7gd OR mau OR 9m9 OR 7m7 OR gma OR 9gm OR 7gm OR pik OR 9p9 OR 7p7 OR btx OR 9bt OR 7bt OR gax OR 9ga OR 7ga OR gix OR 9gi OR 7gi)
 //Javelins: Throwing Spear, Glaive and Short Spear lines
+//Daggers and throwing knives (all tiers): always hidden on Strict and up, even with class skills
+Alias[VKDAGGER]: (dgr OR 9dg OR 7dg OR dir OR 9di OR 7di OR kri OR 9kr OR 7kr OR bld OR 9bl OR 7bl OR tkf OR 9tk OR 7tk OR bkf OR 9bk OR 7bk)
 Alias[VKWEPJAV]: (tsp OR 9ts OR 7ts OR glv OR 9gl OR 7gl OR ssp OR 9s9 OR 7s7)
 //Ethereal-only rare lines: Javelin line and Balanced Axe line (Hurlbat, Winged Axe = Lacerator base)
 Alias[VKWEPETHONLY]: (jav OR 9ja OR 7ja OR bal OR 9b8 OR 7b8)
@@ -423,9 +426,9 @@ ItemDisplay[(PD2GGUNIETH1 OR PD2GGUNI1 OR LODGGUNIETH1 OR LODGGUNI1) !TOWN !(GRA
 //OK Armors
 ItemDisplay[(PD2OKUNI1 OR LODOKUNIETH1 OR LODOKUNI1 OR LODOKUNI2 OR LODOKUNI3 OR LODOKUNI4 OR LODOKUNI5 OR LODOKUNI6) !TOWN !(GRAILUNI OR GRAILSET)]: %SOUNDID-2585%%NAME%{%NAME%}%CONTINUE% //object_gibbet_impact - for equipment: armors
 //OK Weapons
-ItemDisplay[(PD2OKUNIETH1 OR LODOKUNIETH2 OR PD2OKUNI2 OR LODOKUNI7) !TOWN !(GRAILUNI OR GRAILSET)]: %SOUNDID-2594%%NAME%{%NAME%}%CONTINUE% //object_malus - for equipment: weapons (plus Warriv's Warder, Spectral Plate and Battle Gauntlets)
+ItemDisplay[(PD2OKUNIETH1 OR LODOKUNIETH2 OR PD2OKUNI2 OR LODOKUNI7) !TOWN !(GRAILUNI OR GRAILSET)]: %SOUNDID-2594%%NAME%{%NAME%}%CONTINUE% //object_malus - for equipment: weapons (plus Battle Gauntlets)
 //OK Set items
-ItemDisplay[(OKSETETH1 OR OKSET1) !(GRAILUNI OR GRAILSET)]: %SOUNDID-1118%%NAME%{%NAME%}%CONTINUE% //greatermummy_unholybolt_cast - for good set items
+ItemDisplay[OKSET1 !(GRAILUNI OR GRAILSET)]: %SOUNDID-1118%%NAME%{%NAME%}%CONTINUE% //greatermummy_unholybolt_cast - for good set items
 //Super Rare Items
 ItemDisplay[(llmr OR lsvl OR rkey OR rid OR rtp) !TOWN]: %SOUNDID-619%%NAME%{%NAME%}%CONTINUE% //bloodraven_mist_begin - for Super Rares like Lilith Mirror
 //Rare Items
@@ -3181,6 +3184,14 @@ ItemDisplay[cm1 MAG (((PRES>9 AND LIFE>0) OR (PRES>4 AND LIFE>9) OR (PRES>0 AND 
 ItemDisplay[cm1 MAG (HIGHVENGPFX OR (HIGHVENGSFX AND MIDVENGPFX) OR (MIDVENGPFX AND (MIDVENGSFX OR LOWVENGSFX)) OR ((HIGHVENGPFX OR HIGHVENGSFX) AND GFIND>0) OR ((HIGHVENGPFX OR HIGHVENGSFX) AND MFIND>0) OR ((MIDVENGPFX OR MIDVENGSFX) AND MFIND>4) OR ((HIGHVENGPFX OR HIGHVENGSFX) AND DEX>0) OR ((HIGHVENGPFX OR HIGHVENGSFX) AND STR>0) OR ((HIGHVENGPFX OR HIGHVENGSFX) AND LIFE>0) OR ((MIDVENGPFX OR MIDVENGSFX) AND LIFE>9) OR ((LOWVENGPFX OR LOWVENGSFX) AND LIFE>14) OR ((HIGHVENGPFX OR HIGHVENGSFX) AND MAXDMG>0) OR ((HIGHVENGPFX OR HIGHVENGSFX OR MIDVENGPFX OR MIDVENGSFX) AND FHR>0) OR ((HIGHVENGPFX OR HIGHVENGSFX OR MIDVENGPFX OR MIDVENGSFX) AND FRW>0) OR ((HIGHVENGPFX OR HIGHVENGSFX) AND FRES>0) OR ((MIDVENGPFX OR MIDVENGSFX) AND FRES>4) OR ((HIGHVENGPFX OR HIGHVENGSFX) AND LRES>0) OR ((MIDVENGPFX OR MIDVENGSFX) AND LRES>4) OR ((HIGHVENGPFX OR HIGHVENGSFX) AND CRES>0) OR ((MIDVENGPFX OR MIDVENGSFX) AND CRES>4) OR ((HIGHVENGPFX OR HIGHVENGSFX) AND PRES>0) OR ((MIDVENGPFX OR MIDVENGSFX) AND PRES>4))]: %CORAL%V%TEAL%e%SAGE%n%YELLOW%g %NAME%{%NAME%}%CONTINUE%
 
 //NEW PD2 UNIQUES
+//==== VARYK SET STRICTNESS (character level 70+). New grail finds always show (the grail rule above runs first). Set amulets and rings always show, since their bases are shared ====
+//Strict (6) and up: Civerb's, Hsarus' (belt shows on 6 since it shares a base with Hwanin's), Cleglaw's, Iratha's coil and belt, Isenhart's, Vidala's, Milabrega's, Cathan's, Tancred's (except Hobnails), Sigon's (except the shield), Infernal, Berserker's, Death's hand and sword (belt stays), Angelic, Arctic (mitts share a base with Iratha's Cuff, so they show), Arcanna's, Aldur's (except the helm), Orphan's Call shield and belt, Hwanin's (except the belt), non-ethereal Bul-Kathos'
+ItemDisplay[SET !ID ((lrg OR gsc OR buc OR mbt OR sml OR mgl OR lsd OR crn OR tbl OR bsd OR gts OR brs OR fhl OR lbb OR tbt OR lea OR kit OR wsp OR aar OR bst OR chn OR msk OR mpi OR ful OR bhm OR ghm OR gth OR hgl OR hbt OR hbl OR cap OR gwn OR hlm OR spl OR 2ax OR lgl OR wsd OR sbr OR rng OR swb OR qui OR vbl OR wst OR skp OR ltp OR uul OR 9mt OR xtb OR xml OR ztb OR xrn OR xcl OR 9vo) OR ((7gd OR 7wd) !ETH)) FILTLVL>5 !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) !GRAILSET CLVL>69]: {%NAME%}
+//Stricter (7) and up: Hwanin's belt, M'avina's, Disciple (except Laying of Hands and Rite of Passage), Heaven's Brethren mace and armor, Sazabi's, Naj's Puzzler, Sander's gloves and wand (Sander's boots share a base with Cow King's, so they show)
+ItemDisplay[SET !ID (mbl OR ci3 OR uld OR xtg OR zvb OR amc OR uui OR umc OR 7ma OR xrs OR 7ls OR upl OR xhl OR 6cs OR vgl OR bwn) FILTLVL>6 !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) !GRAILSET CLVL>69]: {%NAME%}
+//Max (8): Natalya's, Immortal King, Tal Rasha's (amulet still shows)
+ItemDisplay[SET !ID (7qr OR ucl OR xh9 OR xmb OR ba5 OR uar OR zhb OR xhg OR xhb OR 7m7 OR uth OR xsk OR zmb OR oba) FILTLVL>7 !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) !GRAILSET CLVL>69]: {%NAME%}
+//==== END VARYK SET STRICTNESS ====
 //PD2 UBERS DCLONE/DUNGEON/RATHMA/LUCION BOSSES UNIQUES
 ItemDisplay[PD2UBERUNI1 OR PD2UBERUNI2]: %BORDER-68%%GREEN%HOLY %PURPLE%*%RED%*%ORANGE%*%YELLOW%*     %NAME%     %YELLOW%*%ORANGE%*%RED%*%PURPLE%* %GREEN%MOLY
 //GG PD2 UNIQUES
@@ -3204,7 +3215,7 @@ ItemDisplay[LODNOTIFYUNI1 OR LODNOTIFYUNI2]: %PX-68%%TIER-7%%NAME%
 
 //SET PARTS
 //OK SET
-ItemDisplay[OKSETETH1 OR OKSET1]: %MAP-84%%DARK_GREEN%*%GREEN%*%WHITE%*     %NAME%     %WHITE%*%GREEN%*%DARK_GREEN%*
+ItemDisplay[OKSET1]: %MAP-84%%DARK_GREEN%*%GREEN%*%WHITE%*     %NAME%     %WHITE%*%GREEN%*%DARK_GREEN%*
 //Lower Value SET parts
 ItemDisplay[LOWSET1]: %DOT-84%%WHITE%*   %NAME%   %WHITE%*
 //Sets worth notifying
@@ -3278,10 +3289,10 @@ ItemDisplay[WEAPON RARE !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR 
 ItemDisplay[uar ETH NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=4) FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: ethereal elite body armor with enhanced defense, 0 or 4 sockets
 ItemDisplay[CHEST ELT ETH NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Strict: any body armor with 18%+ enhanced defense and 3 or 4 sockets
-ItemDisplay[CHEST NMAG !INF !RW ED>17 SOCK~3-4 FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Strict: non-elite body armor with 18%+ enhanced defense and 0 sockets
-ItemDisplay[CHEST !ELT NMAG !INF !RW ED>17 SOCK=0 FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Strict and Stricter: elite body armor with 18%+ enhanced defense and 3 or 4 sockets
+ItemDisplay[CHEST ELT NMAG !INF !RW ED>17 SOCK~3-4 FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Non-elite body armor with 0, 3 or 4 sockets: 18%+ enhanced defense on Strict, 20%+ on Stricter (Mage Plate has its own rule below)
+ItemDisplay[CHEST !ELT NMAG !INF !RW ED>17 (SOCK=0 OR SOCK~3-4) (FILTLVL=6 OR ED>19) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: Mage Plate with enhanced defense, 0 or 3 sockets
 ItemDisplay[xtp NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=3) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: Demonhead, Bone Visage and Corona with 15%+ enhanced defense, 0 or 3 sockets
@@ -3303,7 +3314,7 @@ ItemDisplay[WEAPON ELT MAXSOCKETS>3 !7cm NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=4) 
 //Strict (6) and up: white Fist of the Heavens scepters (any scepter) that also roll Redemption, Holy Bolt or Holy Nova
 ItemDisplay[SCEPTER SK121>0 (SK124>0 OR SK101>0 OR SK364>0) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict and Stricter (6 and 7): white items with class skills fall through to Kryszard's class skill rules (same as Recommended). Every other plain base is hidden. Max: all hidden
-ItemDisplay[NMAG (ARMOR OR WEAPON) !leg !RW !((AMASTAFF OR NECSTAFF OR ASNSTAFF OR BARSTAFF OR DRUSTAFF OR PALSTAFF OR SORSTAFF) FILTLVL~6-7) !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
+ItemDisplay[NMAG (ARMOR OR WEAPON) !leg !RW !((AMASTAFF OR NECSTAFF OR ASNSTAFF OR BARSTAFF OR DRUSTAFF OR PALSTAFF OR SORSTAFF) !VKDAGGER FILTLVL~6-7) !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
 //Recommended: elite body armor with enhanced defense (Kryszard's sockets: not 1-2)
 ItemDisplay[CHEST ELT NMAG !INF !RW ED>0 !SOCK~1-2 FILTLVL~4-5 CLVL>69]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
 //Recommended: elite helms that can roll 3 sockets, with enhanced defense, 0 or 3 sockets
