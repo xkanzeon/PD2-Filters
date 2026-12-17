@@ -95,7 +95,7 @@ Alias[LODOKUNI7]: ((7s8 OR 7wc OR 7ws OR 7fl OR 7cr OR 7gm OR obc OR amf OR 7wh 
 //OK/Lower Value UNIQUES only when ETH
 Alias[LODLOWUNIETH1]: ((mau OR uvb OR 9m9 OR 7ha OR 9gm) UNI ETH !ID)
 //OK/Lower Value UNIQUES
-Alias[LODLOWUNI1]: ((7pa OR ltp OR xtp OR xth OR xpl OR xld OR 7b7 OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ls OR 6hx OR upk OR ush OR 8ls OR bad OR 8cb OR 8s8 OR kit OR tgl OR umb OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR 8rx OR xhg OR xsh OR oba OR mbt OR uvb OR nef OR bac OR 7bw OR xh9 OR 8mx OR nee OR 9bw OR 7ts OR 7m7 OR 8l8 OR 8lw OR lgl OR vgl OR vbl OR ful OR gsd OR xlb OR hgl OR gth OR xvg OR xng OR xmg OR flb OR xap OR xrn OR xul OR 7gs OR 6rx OR 7bk) UNI !ID)
+Alias[LODLOWUNI1]: ((7pa OR ltp OR xtp OR xth OR xpl OR xld OR 7b7 OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ls OR 6hx OR upk OR ush OR 8ls OR bad OR 8cb OR 8s8 OR kit OR tgl OR umb OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR 8rx OR xhg OR xsh OR oba OR mbt OR uvb OR nef OR bac OR 7bw OR xh9 OR 8mx OR nee OR 9bw OR 7ts OR 7m7 OR 8l8 OR 8lw OR lgl OR vgl OR vbl OR ful OR gsd OR xlb OR hgl OR gth OR xvg OR xng OR xmg OR flb OR xap OR xrn OR xul OR 7gs OR 6rx OR 7bk OR drb OR tbl OR am7 OR 8lb OR xkp) UNI !ID)
 //Uniques worth notifying
 //Armors
 Alias[LODNOTIFYUNI1]: ((brs OR fld OR xkp OR xul OR xlm OR drb OR 9sp OR rng OR xng OR xui OR spl OR xmg OR xsk OR xml OR xlb OR xap OR xrs OR gth OR (BELT !(vbl OR hbl)) OR skp OR xhl OR xrn OR vbt OR uvb OR lgl OR vgl OR mgl OR hgl OR xlg OR xvg OR xts OR xrg OR xar) UNI !ID)
@@ -3192,6 +3192,8 @@ ItemDisplay[SET !ID (mbl OR ci3 OR uld OR xtg OR zvb OR amc OR uui OR umc OR 7ma
 //Max (8): Natalya's, Immortal King, Tal Rasha's (amulet still shows)
 ItemDisplay[SET !ID (7qr OR ucl OR xh9 OR xmb OR ba5 OR uar OR zhb OR xhg OR xhb OR 7m7 OR uth OR xsk OR zmb OR oba) FILTLVL>7 !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) !GRAILSET CLVL>69]: {%NAME%}
 //==== END VARYK SET STRICTNESS ====
+//Stricter (7) and up, character level 70+: hide unique armor and weapons that get no asterisks. New grail finds and (recolor?) items still show. Charms, jewels, rings, amulets and maps are not affected
+ItemDisplay[(ARMOR OR WEAPON) UNI !ID !(PD2UBERUNI1 OR PD2UBERUNI2 OR PD2GGUNIETH1 OR PD2GGUNI1 OR PD2OKUNIETH1 OR PD2OKUNI1 OR PD2OKUNI2 OR PD2LOWUNIETH1 OR PD2LOWUNI1 OR LODGGUNIETH1 OR LODGGUNI1 OR LODOKUNIETH1 OR LODOKUNIETH2 OR LODOKUNI1 OR LODOKUNI2 OR LODOKUNI3 OR LODOKUNI4 OR LODOKUNI5 OR LODOKUNI6 OR LODOKUNI7 OR LODLOWUNIETH1 OR LODLOWUNI1) !VKRECOLOR !GRAILUNI FILTLVL>6 CLVL>69 !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC)]: {%NAME%}
 //PD2 UBERS DCLONE/DUNGEON/RATHMA/LUCION BOSSES UNIQUES
 ItemDisplay[PD2UBERUNI1 OR PD2UBERUNI2]: %BORDER-68%%GREEN%HOLY %PURPLE%*%RED%*%ORANGE%*%YELLOW%*     %NAME%     %YELLOW%*%ORANGE%*%RED%*%PURPLE%* %GREEN%MOLY
 //GG PD2 UNIQUES
