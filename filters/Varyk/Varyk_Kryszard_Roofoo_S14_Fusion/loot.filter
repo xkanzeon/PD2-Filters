@@ -3192,6 +3192,8 @@ ItemDisplay[SET !ID (mbl OR ci3 OR uld OR xtg OR zvb OR amc OR uui OR umc OR 7ma
 //Max (8): Natalya's, Immortal King, Tal Rasha's (amulet still shows)
 ItemDisplay[SET !ID (7qr OR ucl OR xh9 OR xmb OR ba5 OR uar OR zhb OR xhg OR xhb OR 7m7 OR uth OR xsk OR zmb OR oba) FILTLVL>7 !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) !GRAILSET CLVL>69]: {%NAME%}
 //==== END VARYK SET STRICTNESS ====
+//Stricter (7) and up, character level 70+: Kuko Shakaku (unique Cedar Bow) is hidden even though it has a star on 6. New grail finds still show
+ItemDisplay[8lb UNI !ID !GRAILUNI FILTLVL>6 CLVL>69 !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC)]: {%NAME%}
 //Stricter (7) and up, character level 70+: hide unique armor and weapons that get no asterisks. New grail finds and (recolor?) items still show. Charms, jewels, rings, amulets and maps are not affected
 ItemDisplay[(ARMOR OR WEAPON) UNI !ID !(PD2UBERUNI1 OR PD2UBERUNI2 OR PD2GGUNIETH1 OR PD2GGUNI1 OR PD2OKUNIETH1 OR PD2OKUNI1 OR PD2OKUNI2 OR PD2LOWUNIETH1 OR PD2LOWUNI1 OR LODGGUNIETH1 OR LODGGUNI1 OR LODOKUNIETH1 OR LODOKUNIETH2 OR LODOKUNI1 OR LODOKUNI2 OR LODOKUNI3 OR LODOKUNI4 OR LODOKUNI5 OR LODOKUNI6 OR LODOKUNI7 OR LODLOWUNIETH1 OR LODLOWUNI1) !VKRECOLOR !GRAILUNI FILTLVL>6 CLVL>69 !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC)]: {%NAME%}
 //PD2 UBERS DCLONE/DUNGEON/RATHMA/LUCION BOSSES UNIQUES
@@ -3313,10 +3315,31 @@ ItemDisplay[WEAPON ELT MAXSOCKETS>5 !(7la OR 7ba OR 7bt OR 7ga OR 7gi) NMAG !INF
 ItemDisplay[(BOW OR XBOW) ELT MAXSOCKETS>4 NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=5) FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Madness, Faith, Wrath (4 sockets): elite weapons that can roll 4+ sockets, except Highland Blade (Faith and Wrath are bows/crossbows, covered here)
 ItemDisplay[WEAPON ELT MAXSOCKETS>3 !7cm NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=4) FILTLVL>5 (FILTLVL~6-7 OR ETH OR BOW OR XBOW) CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Strict (6) and up: white Fist of the Heavens scepters (any scepter) that also roll Redemption, Holy Bolt or Holy Nova
-ItemDisplay[SCEPTER SK121>0 (SK124>0 OR SK101>0 OR SK364>0) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Strict and Stricter (6 and 7): white items with class skills fall through to Kryszard's class skill rules (same as Recommended). Every other plain base is hidden. Max: all hidden
-ItemDisplay[NMAG (ARMOR OR WEAPON) !leg !RW !((AMASTAFF OR NECSTAFF OR ASNSTAFF OR BARSTAFF OR DRUSTAFF OR PALSTAFF OR SORSTAFF) !VKDAGGER FILTLVL~6-7) !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
+//CLASS SKILL BASES (white items), Strict (6) and up. Only these show; every other white class-skill item is hidden
+//Amazon bows (elite): +3 Bow and Crossbow tab, 15%+ enhanced damage, 0, 4 or 5 sockets
+ItemDisplay[(amb OR amc) TABSK0>2 ED>14 (SOCK=0 OR SOCK~4-5) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Amazon javelins (elite, ethereal or not): +3 Javelin and Spear tab, 15%+ enhanced damage, 0 or 3 sockets
+ItemDisplay[amf TABSK2>2 ED>14 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Chaos: War Fist with +3 Claw Mastery, 0 or 3 sockets
+ItemDisplay[7xf SK252>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Plague and Venom: Feral Claws line with +3 Blade Sentinel or +3 Cobra Strike, 0 or 3 sockets
+ItemDisplay[(clw OR 9lw OR 7lw) (SK257>2 OR SK265>2) (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Plague and Venom for Poison Strike necros: any dagger with +3 Poison Strike, 0 or 3 sockets (the one exception to hidden daggers)
+ItemDisplay[(dgr OR 9dg OR 7dg OR dir OR 9di OR 7di OR kri OR 9kr OR 7kr OR bld OR 9bl OR 7bl) SK73>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//CTA and Beast scepters (bases that can roll 5 sockets): any Holy Shield, or +3 Holy Shock, Prayer or Cleansing, 0 or 5 sockets
+ItemDisplay[SCEPTER MAXSOCKETS>4 (SK117>0 OR SK118>2 OR SK99>2 OR SK109>2) (SOCK=0 OR SOCK=5) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Infinity staves, top rolls (sell for a lot): +3 Lightning Mastery plus +2 or more Nova, Charged Bolt or Chain Lightning get 3 asterisks
+ItemDisplay[STAFF ELT MAXSOCKETS>3 SK63>2 (SK48>1 OR SK38>1 OR SK53>1) (SOCK=0 OR SOCK=4) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%GRAY%*%WHITE%*%GRAY%*     %NAME%     %GRAY%*%WHITE%*%GRAY%*{%NAME%}
+//Infinity staves (elite, can roll 4+ sockets): Lightning Mastery plus +3 Nova, Charged Bolt or Chain Lightning, 0 or 4 sockets
+ItemDisplay[STAFF ELT MAXSOCKETS>3 SK63>0 (SK48>2 OR SK38>2 OR SK53>2) (SOCK=0 OR SOCK=4) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Obsession staves (elite, can roll 6 sockets): Cold Mastery plus +3 Blizzard, or Fire Mastery plus +3 Hydra, 0 or 6 sockets
+ItemDisplay[STAFF ELT MAXSOCKETS>5 ((SK65>0 SK59>2) OR (SK61>0 SK62>2)) (SOCK=0 OR SOCK=6) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//CTA staves (elite, can roll 5+ sockets): +3 Shiver Armor, 0 or 5 sockets
+ItemDisplay[STAFF ELT MAXSOCKETS>4 SK50>2 (SOCK=0 OR SOCK=5) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Charsi imbue bases: plain Tiara, Diadem and Phase Blade (normal quality, no sockets)
+ItemDisplay[(ci2 OR ci3 OR 7cr) NMAG !SUP !INF !RW SOCK=0 FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Strict (6) and up: every other plain base is hidden, including white class-skill items not listed above
+ItemDisplay[NMAG (ARMOR OR WEAPON) !leg !RW !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
 //Recommended: elite body armor with enhanced defense (Kryszard's sockets: not 1-2)
 ItemDisplay[CHEST ELT NMAG !INF !RW ED>0 !SOCK~1-2 FILTLVL~4-5 CLVL>69]: %DOT-D6%%TIER-5%%NAME%{%NAME%}
 //Recommended: elite helms that can roll 3 sockets, with enhanced defense, 0 or 3 sockets
