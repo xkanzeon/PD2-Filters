@@ -91,11 +91,11 @@ Alias[LODOKUNI5]: ((xhb OR uhb OR xvb) UNI !ID)
 //shields
 Alias[LODOKUNI6]: ((pa9 OR uts OR uow OR xow OR pac) UNI !ID)
 //weapons
-Alias[LODOKUNI7]: ((7s8 OR 7wc OR 7ws OR 7fl OR 7cr OR 7gm OR obc OR amf OR 7wh OR 7p7 OR 7wa OR 7lw OR 7bl OR xtg OR amd OR 8ws OR 6sw OR 6lw) UNI !ID)
+Alias[LODOKUNI7]: ((7s8 OR 7wc OR 7ws OR 7fl OR 7cr OR 7gm OR obc OR 7wh OR 7p7 OR 7wa OR 7lw OR 7bl OR xtg OR amd OR 8ws OR 6sw OR 6lw) UNI !ID)
 //OK/Lower Value UNIQUES only when ETH
 Alias[LODLOWUNIETH1]: ((mau OR uvb OR 9m9 OR 7ha OR 9gm) UNI ETH !ID)
 //OK/Lower Value UNIQUES
-Alias[LODLOWUNI1]: ((7pa OR ltp OR xtp OR xth OR xpl OR xld OR 7b7 OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ls OR 6hx OR upk OR ush OR 8ls OR bad OR 8cb OR 8s8 OR kit OR tgl OR umb OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR 8rx OR xhg OR xsh OR oba OR mbt OR uvb OR nef OR bac OR 7bw OR xh9 OR 8mx OR nee OR 9bw OR 7ts OR 7m7 OR 8l8 OR 8lw OR lgl OR vgl OR vbl OR ful OR gsd OR xlb OR hgl OR gth OR xvg OR xng OR xmg OR flb OR xap OR xrn OR xul OR 7gs OR 6rx OR 7bk OR drb OR tbl OR 8lb OR xkp) UNI !ID)
+Alias[LODLOWUNI1]: ((7pa OR ltp OR xtp OR xth OR xpl OR xld OR 7b7 OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ls OR 6hx OR upk OR ush OR 8ls OR bad OR 8cb OR 8s8 OR kit OR tgl OR umb OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR 8rx OR xhg OR xsh OR oba OR mbt OR uvb OR nef OR bac OR 7bw OR xh9 OR 8mx OR nee OR 9bw OR 7ts OR 7m7 OR 8l8 OR 8lw OR lgl OR vgl OR vbl OR ful OR gsd OR xlb OR hgl OR gth OR xvg OR xng OR xmg OR flb OR xap OR xrn OR xul OR 7gs OR 6rx OR 7bk OR drb OR tbl OR 8lb OR xkp OR amf) UNI !ID)
 //Uniques worth notifying
 //Armors
 Alias[LODNOTIFYUNI1]: ((brs OR fld OR xkp OR xul OR xlm OR drb OR 9sp OR rng OR xng OR xui OR spl OR xmg OR xsk OR xml OR xlb OR xap OR xrs OR gth OR (BELT !(vbl OR hbl)) OR skp OR xhl OR xrn OR vbt OR uvb OR lgl OR vgl OR mgl OR hgl OR xlg OR xvg OR xts OR xrg OR xar) UNI !ID)
@@ -409,6 +409,8 @@ Alias[VKWEPJAV]: (tsp OR 9ts OR 7ts OR glv OR 9gl OR 7gl OR ssp OR 9s9 OR 7s7)
 Alias[VKWEPETHONLY]: (jav OR 9ja OR 7ja OR bal OR 9b8 OR 7b8)
 //Ethereal magic crafting bases, every tier of each line (bases can be upgraded after crafting): Maul, Great Maul, War Hammer, Morning Star, Pike, Balanced Axe (Winged Axe), Glaive, Short Spear, Javelin, Throwing Spear, Great Sword (Colossus Blade), Flamberge (Colossus Sword), Giant Sword (Balrog Blade), Long Sword (Cryptic Sword)
 Alias[VKCRAFTETH]: (mau OR 9m9 OR 7m7 OR gma OR 9gm OR 7gm OR whm OR 9wh OR 7wh OR mst OR 9mt OR 7mt OR pik OR 9p9 OR 7p7 OR bal OR 9b8 OR 7b8 OR glv OR 9gl OR 7gl OR ssp OR 9s9 OR 7s7 OR jav OR 9ja OR 7ja OR tsp OR 9ts OR 7ts OR gsd OR 9gd OR 7gd OR flb OR 9fb OR 7fb OR gis OR 9gs OR 7gs OR lsd OR 9ls OR 7ls)
+//Stricter (7) crafting list, every tier: Glaive, Short Spear, Maul, Great Maul, Pike, Great Axe (Champion Axe), Giant Axe (Glorious Axe), Great Sword (Colossus Blade), War Hammer, Hatchet Hands (War Fist), Morning Star, War Axe (Berserker Axe)
+Alias[VKCRAFTETH7]: (glv OR 9gl OR 7gl OR ssp OR 9s9 OR 7s7 OR mau OR 9m9 OR 7m7 OR gma OR 9gm OR 7gm OR pik OR 9p9 OR 7p7 OR gax OR 9ga OR 7ga OR gix OR 9gi OR 7gi OR gsd OR 9gd OR 7gd OR whm OR 9wh OR 7wh OR axf OR 9xf OR 7xf OR mst OR 9mt OR 7mt OR wax OR 9wa OR 7wa)
 
 //SOUNDS EFFECTS
 //Special Items Exclusives
@@ -3245,6 +3247,8 @@ ItemDisplay[MAG !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FI
 
 //Strict (6) only: ethereal magic crafting bases, every tier (see VKCRAFTETH)
 ItemDisplay[VKCRAFTETH MAG ETH !ID VKCLASSILVL FILTLVL=6 CLVL>69]: %DOT-A8%%NAME%
+//Stricter (7) only: ethereal magic crafting bases from the shorter list (see VKCRAFTETH7)
+ItemDisplay[VKCRAFTETH7 MAG ETH !ID VKCLASSILVL FILTLVL=7 CLVL>69]: %DOT-A8%%NAME%
 //Strict (6) and up: no magic weapons, armor or quivers (this also turns off Kryszard's magic craftable keeps). Magic circlets, rings, amulets, jewels and charms follow Kryszard's rules
 ItemDisplay[MAG !ID (ARMOR OR WEAPON OR QUIVER) !CIRC !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
 //Strict (6) and up: no magic rings, amulets or circlets
@@ -3336,8 +3340,8 @@ ItemDisplay[STAFF ELT MAXSOCKETS>3 SK63>0 (SK48>2 OR SK38>2 OR SK53>2) (SOCK=0 O
 ItemDisplay[STAFF ELT MAXSOCKETS>5 ((SK65>0 SK59>2) OR (SK61>0 SK62>2)) (SOCK=0 OR SOCK=6) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //CTA staves (elite, can roll 5+ sockets): +3 Shiver Armor, 0 or 5 sockets
 ItemDisplay[STAFF ELT MAXSOCKETS>4 SK50>2 (SOCK=0 OR SOCK=5) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Charsi imbue bases: plain Tiara, Diadem and Phase Blade (normal quality, no sockets)
-ItemDisplay[(ci2 OR ci3 OR 7cr) NMAG !SUP !INF !RW SOCK=0 FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Charsi imbue bases: plain Tiara, Diadem and Phase Blade (normal quality, not ethereal, no sockets)
+ItemDisplay[(ci2 OR ci3 OR 7cr) NMAG !SUP !INF !ETH !RW SOCK=0 FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict (6) and up: every other plain base is hidden, including white class-skill items not listed above
 ItemDisplay[NMAG (ARMOR OR WEAPON) !leg !RW !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR MERC) FILTLVL>5 CLVL>69]: {%NAME%}
 //Recommended: elite body armor with enhanced defense (Kryszard's sockets: not 1-2)
