@@ -95,7 +95,7 @@ Alias[LODOKUNI7]: ((7s8 OR 7wc OR 7ws OR 7fl OR 7cr OR 7gm OR obc OR amf OR 7wh 
 //OK/Lower Value UNIQUES only when ETH
 Alias[LODLOWUNIETH1]: ((mau OR uvb OR 9m9 OR 7ha OR 9gm) UNI ETH !ID)
 //OK/Lower Value UNIQUES
-Alias[LODLOWUNI1]: ((7pa OR ltp OR xtp OR xth OR xpl OR xld OR 7b7 OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ls OR 6hx OR upk OR ush OR 8ls OR bad OR 8cb OR 8s8 OR kit OR tgl OR umb OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR 8rx OR xhg OR xsh OR oba OR mbt OR uvb OR nef OR bac OR 7bw OR xh9 OR 8mx OR nee OR 9bw OR 7ts OR 7m7 OR 8l8 OR 8lw OR lgl OR vgl OR vbl OR ful OR gsd OR xlb OR hgl OR gth OR xvg OR xng OR xmg OR flb OR xap OR xrn OR xul OR 7gs OR 6rx OR 7bk OR drb OR tbl OR am7 OR 8lb OR xkp) UNI !ID)
+Alias[LODLOWUNI1]: ((7pa OR ltp OR xtp OR xth OR xpl OR xld OR 7b7 OR 7cs OR xmb OR tbt OR amb OR 7sc OR 7ls OR 6hx OR upk OR ush OR 8ls OR bad OR 8cb OR 8s8 OR kit OR tgl OR umb OR aar OR 9ls OR 7gi OR 7wb OR 7ga OR 8rx OR xhg OR xsh OR oba OR mbt OR uvb OR nef OR bac OR 7bw OR xh9 OR 8mx OR nee OR 9bw OR 7ts OR 7m7 OR 8l8 OR 8lw OR lgl OR vgl OR vbl OR ful OR gsd OR xlb OR hgl OR gth OR xvg OR xng OR xmg OR flb OR xap OR xrn OR xul OR 7gs OR 6rx OR 7bk OR drb OR tbl OR 8lb OR xkp) UNI !ID)
 //Uniques worth notifying
 //Armors
 Alias[LODNOTIFYUNI1]: ((brs OR fld OR xkp OR xul OR xlm OR drb OR 9sp OR rng OR xng OR xui OR spl OR xmg OR xsk OR xml OR xlb OR xap OR xrs OR gth OR (BELT !(vbl OR hbl)) OR skp OR xhl OR xrn OR vbt OR uvb OR lgl OR vgl OR mgl OR hgl OR xlg OR xvg OR xts OR xrg OR xar) UNI !ID)
@@ -3290,22 +3290,22 @@ ItemDisplay[WEAPON RARE !ID !(TOWN OR INVENTORY OR STASH OR CUBE OR EQUIPPED OR 
 
 //BASES (white/grey, non-magic): Recommended = good bases only (no plain ones); Strict = sellable and runeword bases; Max = ethereal Sacred Armor, ethereal paladin shields and ethereal merc runeword bases
 //Max-Strictness: ethereal Sacred Armor with enhanced defense, 0 or 4 sockets
-ItemDisplay[uar ETH NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=4) FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[uar ETH NMAG !INF !RW ED>0 MAXSOCKETS>3 (SOCK=0 OR SOCK=4) FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: ethereal elite body armor with enhanced defense, 0 or 4 sockets
-ItemDisplay[CHEST ELT ETH NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[CHEST ELT ETH NMAG !INF !RW ED>0 MAXSOCKETS>3 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict and Stricter: elite body armor with 18%+ enhanced defense and 3 or 4 sockets
 ItemDisplay[CHEST ELT NMAG !INF !RW ED>17 SOCK~3-4 FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Non-elite body armor with 0, 3 or 4 sockets: 18%+ enhanced defense on Strict, 20%+ on Stricter (Mage Plate has its own rule below)
-ItemDisplay[CHEST !ELT NMAG !INF !RW ED>17 (SOCK=0 OR SOCK~3-4) (FILTLVL=6 OR ED>19) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[CHEST !ELT NMAG !INF !RW ED>17 MAXSOCKETS>2 (SOCK=0 OR SOCK~3-4) (FILTLVL=6 OR ED>19) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: Mage Plate with enhanced defense, 0 or 3 sockets
-ItemDisplay[xtp NMAG !INF !RW ED>0 (SOCK=0 OR SOCK=3) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[xtp NMAG !INF !RW ED>0 MAXSOCKETS>2 (SOCK=0 OR SOCK=3) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: Demonhead, Bone Visage and Corona with 15%+ enhanced defense, 0 or 3 sockets
-ItemDisplay[(usk OR uh9 OR urn) NMAG !INF !RW ED>14 (SOCK=0 OR SOCK=3) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(usk OR uh9 OR urn) NMAG !INF !RW ED>14 MAXSOCKETS>2 (SOCK=0 OR SOCK=3) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: paladin shields with 28+ all resist and enhanced defense, 0 or 4 sockets
-ItemDisplay[DIN NMAG !INF !RW RES>27 ED>0 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[DIN NMAG !INF !RW RES>27 ED>0 MAXSOCKETS>3 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict: ethereal elite paladin shields (Exile, Shattered Wall) with 15+ all resist and enhanced defense, 0 or 4 sockets. Max: 25+ all resist
-ItemDisplay[DIN ELT ETH NMAG !INF !RW RES>14 ED>0 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-ItemDisplay[DIN ELT ETH NMAG !INF !RW RES>24 ED>0 (SOCK=0 OR SOCK=4) FILTLVL>7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[DIN ELT ETH NMAG !INF !RW RES>14 ED>0 MAXSOCKETS>3 (SOCK=0 OR SOCK=4) FILTLVL~6-7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[DIN ELT ETH NMAG !INF !RW RES>24 ED>0 MAXSOCKETS>3 (SOCK=0 OR SOCK=4) FILTLVL>7 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Strict (6) only: ethereal merc weapon bases with 15%+ enhanced damage (Kryszard's merc list)
 ItemDisplay[(7wc OR 7pa OR 7s8 OR 7vo OR 7h7 OR 7tr OR 7br OR 7st OR 7o7 OR 7sr OR 7p7) ETH NMAG !INF !RW ED>14 !SOCK~1-3 FILTLVL=6 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Merc runeword bases, 18%+ enhanced damage. Strict: any. Max: ethereal only (bows and crossbows can't be ethereal, so they still show)
@@ -3317,15 +3317,15 @@ ItemDisplay[(BOW OR XBOW) ELT MAXSOCKETS>4 NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=5
 ItemDisplay[WEAPON ELT MAXSOCKETS>3 !7cm NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=4) FILTLVL>5 (FILTLVL~6-7 OR ETH OR BOW OR XBOW) CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //CLASS SKILL BASES (white items), Strict (6) and up. Only these show; every other white class-skill item is hidden
 //Amazon bows (elite): +3 Bow and Crossbow tab, 15%+ enhanced damage, 0, 4 or 5 sockets
-ItemDisplay[(amb OR amc) TABSK0>2 ED>14 (SOCK=0 OR SOCK~4-5) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(amb OR amc) TABSK0>2 ED>14 MAXSOCKETS>3 (SOCK=0 OR SOCK~4-5) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Amazon javelins (elite, ethereal or not): +3 Javelin and Spear tab, 15%+ enhanced damage, 0 or 3 sockets
-ItemDisplay[amf TABSK2>2 ED>14 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[amf TABSK2>2 ED>14 MAXSOCKETS>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Chaos: War Fist with +3 Claw Mastery, 0 or 3 sockets
-ItemDisplay[7xf SK252>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[7xf SK252>2 MAXSOCKETS>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Plague and Venom: Feral Claws line with +3 Blade Sentinel or +3 Cobra Strike, 0 or 3 sockets
-ItemDisplay[(clw OR 9lw OR 7lw) (SK257>2 OR SK265>2) (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(clw OR 9lw OR 7lw) (SK257>2 OR SK265>2) MAXSOCKETS>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Plague and Venom for Poison Strike necros: any dagger with +3 Poison Strike, 0 or 3 sockets (the one exception to hidden daggers)
-ItemDisplay[(dgr OR 9dg OR 7dg OR dir OR 9di OR 7di OR kri OR 9kr OR 7kr OR bld OR 9bl OR 7bl) SK73>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+ItemDisplay[(dgr OR 9dg OR 7dg OR dir OR 9di OR 7di OR kri OR 9kr OR 7kr OR bld OR 9bl OR 7bl) SK73>2 MAXSOCKETS>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //CTA and Beast scepters (bases that can roll 5 sockets): any Holy Shield, or +3 Holy Shock, Prayer or Cleansing, 0 or 5 sockets
 ItemDisplay[SCEPTER MAXSOCKETS>4 (SK117>0 OR SK118>2 OR SK99>2 OR SK109>2) (SOCK=0 OR SOCK=5) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Infinity staves, top rolls (sell for a lot): +3 Lightning Mastery plus +2 or more Nova, Charged Bolt or Chain Lightning get 3 asterisks
