@@ -3313,12 +3313,12 @@ ItemDisplay[DIN ELT ETH NMAG !INF !RW RES>24 ED>0 MAXSOCKETS>3 (SOCK=0 OR SOCK=4
 //Strict (6) only: ethereal merc weapon bases with 15%+ enhanced damage (Kryszard's merc list)
 ItemDisplay[(7wc OR 7pa OR 7s8 OR 7vo OR 7h7 OR 7tr OR 7br OR 7st OR 7o7 OR 7sr OR 7p7) ETH NMAG !INF !RW ED>14 !SOCK~1-3 FILTLVL=6 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Merc runeword bases, 18%+ enhanced damage. Strict: any. Max: ethereal only (bows and crossbows can't be ethereal, so they still show)
-//Rapture/Asylum (6 sockets): elite two-handers that can roll 6 sockets, except axes (Ogre/Thunder Maul, polearms, staves, bows, crossbows)
-ItemDisplay[WEAPON ELT MAXSOCKETS>5 !(7la OR 7ba OR 7bt OR 7ga OR 7gi) NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=6) FILTLVL>5 (FILTLVL~6-7 OR ETH OR BOW OR XBOW) CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Rapture/Asylum (6 sockets): elite two-handers that can roll 6 sockets, except axes and Amazon spears/pikes (mercs can't use them) (Ogre/Thunder Maul, polearms, staves, bows, crossbows)
+ItemDisplay[WEAPON ELT MAXSOCKETS>5 !(7la OR 7ba OR 7bt OR 7ga OR 7gi) !(amd OR ame) NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=6) FILTLVL>5 (FILTLVL~6-7 OR ETH OR BOW OR XBOW) CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Mist (5 sockets): elite bows and crossbows that can roll 5+ sockets
 ItemDisplay[(BOW OR XBOW) ELT MAXSOCKETS>4 NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=5) FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Madness, Faith, Wrath (4 sockets): elite weapons that can roll 4+ sockets, except Highland Blade (Faith and Wrath are bows/crossbows, covered here)
-ItemDisplay[WEAPON ELT MAXSOCKETS>3 !7cm NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=4) FILTLVL>5 (FILTLVL~6-7 OR ETH OR BOW OR XBOW) CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Madness, Faith, Wrath (4 sockets): elite weapons that can roll 4+ sockets, except Highland Blade and Amazon spears/pikes (Faith and Wrath are bows/crossbows, covered here)
+ItemDisplay[WEAPON ELT MAXSOCKETS>3 !7cm !(amd OR ame) NMAG !INF !RW ED>17 (SOCK=0 OR SOCK=4) FILTLVL>5 (FILTLVL~6-7 OR ETH OR BOW OR XBOW) CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //CLASS SKILL BASES (white items), Strict (6) and up. Only these show; every other white class-skill item is hidden
 //Amazon bows (elite): +3 Bow and Crossbow tab, 15%+ enhanced damage, 0, 4 or 5 sockets
 ItemDisplay[(amb OR amc) TABSK0>2 ED>14 MAXSOCKETS>3 (SOCK=0 OR SOCK~4-5) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
