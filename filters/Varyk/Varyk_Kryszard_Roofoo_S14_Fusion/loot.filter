@@ -3328,8 +3328,8 @@ ItemDisplay[amf TABSK2>2 ED>14 MAXSOCKETS>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>
 ItemDisplay[7xf SK252>2 MAXSOCKETS>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Plague and Venom: Feral Claws line with +3 Blade Sentinel or +3 Cobra Strike, 0 or 3 sockets
 ItemDisplay[(clw OR 9lw OR 7lw) (SK257>2 OR SK265>2) MAXSOCKETS>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
-//Plague and Venom for Poison Strike necros: any dagger with +3 Poison Strike, 0 or 3 sockets (the one exception to hidden daggers)
-ItemDisplay[(dgr OR 9dg OR 7dg OR dir OR 9di OR 7di OR kri OR 9kr OR 7kr OR bld OR 9bl OR 7bl) SK73>2 MAXSOCKETS>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
+//Plague and Venom for Poison Strike necros: any non-ethereal dagger with +3 Poison Strike, 0 or 3 sockets (the one exception to hidden daggers)
+ItemDisplay[(dgr OR 9dg OR 7dg OR dir OR 9di OR 7di OR kri OR 9kr OR 7kr OR bld OR 9bl OR 7bl) SK73>2 !ETH MAXSOCKETS>2 (SOCK=0 OR SOCK=3) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //CTA and Beast scepters (bases that can roll 5 sockets): any Holy Shield, or +3 Holy Shock, Prayer or Cleansing, 0 or 5 sockets
 ItemDisplay[SCEPTER MAXSOCKETS>4 (SK117>0 OR SK118>2 OR SK99>2 OR SK109>2) (SOCK=0 OR SOCK=5) NMAG !RW FILTLVL>5 CLVL>69]: %DOT-D6%%NAME%{%NAME%}
 //Infinity staves, top rolls (sell for a lot): +3 Lightning Mastery plus +2 or more Nova, Charged Bolt or Chain Lightning get 3 asterisks
