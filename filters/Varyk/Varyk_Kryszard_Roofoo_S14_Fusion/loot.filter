@@ -407,8 +407,8 @@ Alias[VKDAGGER]: (dgr OR 9dg OR 7dg OR dir OR 9di OR 7di OR kri OR 9kr OR 7kr OR
 Alias[VKWEPJAV]: (tsp OR 9ts OR 7ts OR glv OR 9gl OR 7gl OR ssp OR 9s9 OR 7s7)
 //Ethereal-only rare lines: Javelin line and Balanced Axe line (Hurlbat, Winged Axe = Lacerator base)
 Alias[VKWEPETHONLY]: (jav OR 9ja OR 7ja OR bal OR 9b8 OR 7b8)
-//Ethereal magic crafting bases, every tier of each line (bases can be upgraded after crafting): Maul, Great Maul, War Hammer, Morning Star, Pike, Balanced Axe (Winged Axe), Glaive, Short Spear, Javelin, Throwing Spear, Great Sword (Colossus Blade), Flamberge (Colossus Sword), Giant Sword (Balrog Blade), Long Sword (Cryptic Sword)
-Alias[VKCRAFTETH]: (mau OR 9m9 OR 7m7 OR gma OR 9gm OR 7gm OR whm OR 9wh OR 7wh OR mst OR 9mt OR 7mt OR pik OR 9p9 OR 7p7 OR bal OR 9b8 OR 7b8 OR glv OR 9gl OR 7gl OR ssp OR 9s9 OR 7s7 OR jav OR 9ja OR 7ja OR tsp OR 9ts OR 7ts OR gsd OR 9gd OR 7gd OR flb OR 9fb OR 7fb OR gis OR 9gs OR 7gs OR lsd OR 9ls OR 7ls)
+//Ethereal magic crafting bases, every tier of each line (bases can be upgraded after crafting): Maul, Great Maul, War Hammer, Morning Star, Pike, Balanced Axe (Winged Axe), Glaive, Short Spear, Javelin, Throwing Spear, Great Sword (Colossus Blade), Long Sword (Cryptic Sword)
+Alias[VKCRAFTETH]: (mau OR 9m9 OR 7m7 OR gma OR 9gm OR 7gm OR whm OR 9wh OR 7wh OR mst OR 9mt OR 7mt OR pik OR 9p9 OR 7p7 OR bal OR 9b8 OR 7b8 OR glv OR 9gl OR 7gl OR ssp OR 9s9 OR 7s7 OR jav OR 9ja OR 7ja OR tsp OR 9ts OR 7ts OR gsd OR 9gd OR 7gd OR lsd OR 9ls OR 7ls)
 //Stricter (7) crafting list, every tier: Glaive, Short Spear, Maul, Great Maul, Pike, Great Axe (Champion Axe), Giant Axe (Glorious Axe), Great Sword (Colossus Blade), War Hammer, Hatchet Hands (War Fist), Morning Star, War Axe (Berserker Axe)
 Alias[VKCRAFTETH7]: (glv OR 9gl OR 7gl OR ssp OR 9s9 OR 7s7 OR mau OR 9m9 OR 7m7 OR gma OR 9gm OR 7gm OR pik OR 9p9 OR 7p7 OR gax OR 9ga OR 7ga OR gix OR 9gi OR 7gi OR gsd OR 9gd OR 7gd OR whm OR 9wh OR 7wh OR axf OR 9xf OR 7xf OR mst OR 9mt OR 7mt OR wax OR 9wa OR 7wa)
 
